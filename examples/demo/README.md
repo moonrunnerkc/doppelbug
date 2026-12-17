@@ -26,3 +26,19 @@ uv run --offline --no-sync doppelbug reproduce examples/demo/near.toml --output 
 Expect `no_failure_observed` with no script. An ID alone cannot explain
 the mechanism. An agreed tier 8 catalog and operation profile make its
 index one byte. The complete report and replay ID require more information.
+
+## Reproducing a parser exception
+
+After setup and tier 8 generation, run this synthetic example from the
+checkout root with a new output directory.
+
+```sh
+uv run --offline --no-sync doppelbug reproduce examples/demo/integers.toml --output reports/integers
+.doppelbug/envs/polars/bin/python -I reports/integers/repro.py
+```
+
+The [integer input](integers.csv) falls outside the signed 64-bit range.
+The [case](integers.toml) declares a parser exception without a second
+reader. The L2 script prints `parser`. This demonstrates an observable
+exception. It does not establish incorrect behavior or a release
+transition. The example is ineligible for the defect count.

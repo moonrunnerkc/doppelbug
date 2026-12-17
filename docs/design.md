@@ -86,9 +86,13 @@ One remaining class still requires every coordinate. Use
 A case selects an installed profile, engine, operation, failure and local
 input relative to the case file. Use the [grouping specification](../examples/demo/grouping.toml)
 for a C versus Python difference. See [the allowlist](../src/doppelbug/case.py)
-for exact presets. Valid parser exceptions without a supported reference
-currently stop at insufficient evidence. Unsupported settings fail before
-the input is opened.
+for exact presets. For a parser exception, omit the reference and set
+`failure = "parser"`. The target outcome alone supplies each coordinate.
+The [adapter](../src/doppelbug/targets/parser.py) classifies exceptions
+only from approved reads. DuckDB opens the validated numeric scratch
+handle directly. The standalone script embeds the same adapter and
+uses a fresh scratch directory. Unsupported settings fail before the
+input is opened.
 
 Compare the four invariance probes and five reserved observations only
 after exact retrieval. Require at least three applicable invariance

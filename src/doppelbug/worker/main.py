@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from doppelbug.targets.parser import configure
 from doppelbug.targets.readers import observe
 from doppelbug.worker.protocol import MAX_BATCH, MODES, VERSION, read_handle, validate
 
@@ -35,15 +36,11 @@ def serve() -> None:
     ):
         raise ValueError
     validate(library, engine, options)
-    if library == "pyarrow" or engine == "pyarrow":
-        import pyarrow as pa
-
-        pa.set_cpu_count(1)
-        pa.set_io_thread_count(1)
-        if (pa.cpu_count(), pa.io_thread_count()) != (1, 1):
-            raise RuntimeError
+    configure(library, engine)
     for handle in handles:
-        observation = observe(library, engine, options, read_handle(handle), mode)
+        observation = observe(
+            library, engine, options, read_handle(handle), mode, handle
+        )
         print(json.dumps([VERSION, observation]))
 
 

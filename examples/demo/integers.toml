@@ -1,0 +1,5 @@
+profile = "polars"
+operation = "read_csv"
+engine = "read_csv"
+failure = "parser"
+input = "integers.csv"

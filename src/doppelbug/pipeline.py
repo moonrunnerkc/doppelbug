@@ -37,7 +37,7 @@ def reproduce(path: Path, destination: Path, *, adaptive: bool = True) -> Summar
     if initial != op.symptom:
         return refuse(Reason.NO_FAILURE)
     localized = localize(op, content, LIMITS["localization_trials"])
-    if len(localized) > 1 << 20 or not op.reference:
+    if len(localized) > 1 << 20:
         return refuse(Reason.INSUFFICIENT)
     tier = catalog(LIMITS["tier"])
     groups = classes(public_index(op, tier))
