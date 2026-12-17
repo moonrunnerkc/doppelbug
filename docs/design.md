@@ -71,3 +71,35 @@ columns. If the padding changes the symptom, retain the full source.
 Invalid or ragged records have no comparable structured validation panel.
 The embedding may lose context even if a symptom survives. Use the separate
 scoring predicate to check the submitted example.
+
+## Selection and reporting
+
+[Thresholds](../src/doppelbug/thresholds.toml) bound each phase. Rank
+unobserved discovery probes by entropy of their predicted outcomes under
+equal weight per distinct surviving class divided by fixed cost.
+Use natural logarithms, Decimal precision 28 and lower probe index on ties.
+The shared cost comes from [development medians](dev_results.md).
+A new observation outside the predicted set ends adaptive search.
+One remaining class still requires every coordinate. Use
+`--exhaustive` for fixed ordering. No learned component is used.
+
+A case selects an installed profile, engine, operation, failure and local
+input relative to the case file. Use the [grouping specification](../examples/demo/grouping.toml)
+for a C versus Python difference. See [the allowlist](../src/doppelbug/case.py)
+for exact presets. Valid parser exceptions without a supported reference
+currently stop at insufficient evidence. Unsupported settings fail before
+the input is opened.
+
+Compare the four invariance probes and five reserved observations only
+after exact retrieval. Require at least three applicable invariance
+checks, both persistence and disappearance, and all five reserved probes.
+An unavailable required comparison prevents support. Prefer shorter
+equivalent public examples, then the lower index. Minimize only that
+example. Recheck the discovery vector and full panel, replay the original
+ID and run the standalone script in a clean directory before publishing.
+
+Report directories must be new. Each contains REPORT.md and evidence.json.
+Accepted reports include repro.py. Measurements and case details stay
+outside these files. Replay binds the local environment and source revision.
+A changed implementation can invalidate an ID. Cache checksums detect
+accidental corruption. They do not authenticate a malicious local writer.

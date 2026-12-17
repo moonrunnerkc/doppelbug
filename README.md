@@ -1,29 +1,61 @@
 # Doppelbug
 
-Masking a confidential CSV can remove the parsing failure you need to report.
-The synthetic pandas experiment runs in an isolated worker. It compares two CSV
-readers under five settings and looks up the observed pattern in a public
-catalog. The general matcher and held-out study are planned.
+Can a synthetic CSV trigger the same bug as a confidential file?
+Doppelbug compares local readers, searches independently generated files
+and checks a candidate with reserved experiments. Try the synthetic
+pandas example below. A supported match produces a standalone Python
+script. A refusal produces an explanation without a payload.
 
-From the repository root on macOS arm64 with uv and Python 3.12, prepare the
-[locked reader environments](docs/design.md) online. The legacy profile uses pandas 2.2.3 and NumPy 2.3.5.
+## Try it on Apple Silicon
+
+From the repository root with uv and CPython 3.12, set up online.
 
 ```sh
 uv sync --locked
 uv run doppelbug env sync
 ```
 
-Run the examples offline. Use `make check` for the local verification task.
+Run offline. Choose fresh output directories on subsequent runs.
 
 ```sh
-uv run --offline --no-sync doppelbug env list
+uv run --offline --no-sync doppelbug catalog build --tier 8
+uv run --offline --no-sync doppelbug reproduce examples/demo/grouping.toml --output reports/grouping
+.doppelbug/envs/pandas302/bin/python -I reports/grouping/repro.py
+uv run --offline --no-sync doppelbug disclose reports/grouping
+uv run --offline --no-sync doppelbug reproduce examples/demo/ordinary.toml --output reports/ordinary
+```
+
+The [grouping example](examples/demo/grouping.toml) compares pandas 3.0.2
+C and Python readers under a semicolon dialect. The accepted L2 example
+prints `20`, a dtype and value difference. The [ordinary input](examples/demo/ordinary.csv)
+returns `no_failure_observed` and no script. Use the full ID from
+`evidence.json` with `doppelbug replay` to run the original catalog entry.
+The standalone script runs the final synthetic bytes, which may be shorter.
+
+## Scope and evidence
+
+Use synthetic files only. The development build supports selected pandas
+C and Python comparisons. PyArrow, DuckDB and Polars have isolated read
+adapters. [Locked profiles](envs/profiles.toml) and [worker isolation](docs/design.md)
+were tested on macOS 27.2.1 arm64 and CPython 3.12.13. Use `make check`
+after setup and catalog generation.
+
+L0 matches a symptom. L1 adds a complete fingerprint. L2 adds perturbation
+and reserved probe agreement. L3 requires independent release transitions.
+L4 also checks execution at a mapped Python fix. A match cannot establish
+a common cause. IDs and reports can reveal information about the source.
+File sizes do not measure that leakage. No differential privacy guarantee.
+
+See the [experiment design](docs/experiment_space.md), [development results](docs/dev_results.md),
+[benchmark](bench/README.md) and [pilot protocol](docs/pilot.md).
+The verified development quota remains unmet. No held-out score exists.
+
+## Original experiment
+
+```sh
 uv run --offline --no-sync doppelbug legacy demo
 uv run --offline --no-sync doppelbug legacy replay 62
 ```
 
-Compare the [demo](legacy/expected_demo_output.txt) and
-[replay](legacy/expected_replay_62.txt) with the reference outputs.
-The slash example selects `0x10`. The embedded NUL produces `NO MATCH`
-with all settings. Use invented inputs only. A shared pattern cannot establish
-a common cause. The legacy demo assigns no modern evidence level and provides
-no differential privacy guarantee.
+The [legacy experiment](docs/legacy.md) uses pandas 2.2.3 and NumPy 2.3.5.
+Its printable catalog and two-digit IDs are separate from modern replay.

@@ -1,0 +1,8 @@
+tier = 8
+localization_trials = 64
+candidate_limit = 256
+minimum_invariants = 3
+validation_count = 5
+minimization_trials = 32
+discovery_limit = 10
+probe_cost_ms = 250
