@@ -31,3 +31,27 @@ denominator for the required unseen cohort.
 ASCII letters and digits while retaining byte layout, or choose the first
 matching symptom. The two masking functions are local transformations of
 a synthetic stand-in and their return values must stay private.
+
+## Running the development comparison
+
+After building tier 8 use the following commands from the checkout root.
+
+```sh
+uv run --offline --no-sync doppelbug bench run --split dev
+uv run --offline --no-sync doppelbug bench report
+```
+
+The first command runs only records marked verified in the development
+evidence. It prepares the public index, runs adaptive reproduction twice
+and exhaustive reproduction once, then scores the exact submissions on
+both releases. The masks and the first-symptom example use the same
+predicate. The masks are destroyed with the scratch directory. Report
+equality covers the hashes of every file, including the script.
+Elapsed milliseconds include process startup. Peak bytes are for the
+individual core process. They exclude parser descendants.
+
+The second command reads saved evidence only. A missing cohort gives
+INCONCLUSIVE with the planned denominator of 30. The current checkout
+rejects held-out execution. There is no verified inventory, freeze tag
+or runnable sealed evaluator. No development case may fill a missing
+held-out slot.

@@ -59,6 +59,7 @@ def binding(op: Operation, environment: str) -> str:
     sources = {
         file.name: digest(file.read_bytes()) for file in sorted(package.glob("*.py"))
     }
+    sources["thresholds.toml"] = digest((package / "thresholds.toml").read_bytes())
     return digest(canonical([1, environment, asdict(op), matrix(op), sources]))
 
 

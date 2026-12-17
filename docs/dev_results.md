@@ -37,3 +37,30 @@ planning estimate. At the observed 31,929 bytes per batch, expect roughly
 Sequential worker memory might remain near 97 MB but input sizes vary.
 These estimates do not count as measurements of either larger tier.
 Their discovery and invariance sweeps remain incomplete.
+
+## Independent scoring on 200,000-row stand-ins
+
+[Recorded trials](../bench/development.json) used the product at
+`256b3c0` with the [development harness](../bench/development.py) on
+the designated Mac. The later CLI command and threshold binding change
+the profile hash. Use the recorded revision for these historical IDs.
+The public index was warm. Each first adaptive run includes reading the
+stand-in, localization, search, validation, minimization, replay and
+report generation. The independent output check follows submission.
+
+| Case | Adaptive ms | Exhaustive ms | Probes each | Index | L2 class size | Independent transition |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Grouping | 20561 | 21654 | 9 | 3 | 1 | 3.0.2 to 3.0.3 |
+| NUL | 27494 | 26792 | 10 | 4 | 8 | 3.0.3 to 3.1.2 |
+
+Both submissions matched the intended affected and fixed endpoints
+(L3 in development). No claim is made about the first fixed release.
+For each case the repeat matched every adaptive report byte. Exhaustive
+and adaptive decisions agreed. Adaptive selection saved zero probes.
+NUL matched after localization of the embedded case. This differs from
+comparing its unmodified multi-row public fixture directly.
+
+Layout-preserving masking and single-symptom retrieval each reproduced
+both transitions. Type masking reproduced neither. The two masks retain
+source information and cannot be exported. These results show no
+comparative advantage for the matcher on this small development set.
