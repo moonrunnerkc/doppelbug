@@ -1,0 +1,116 @@
+[
+  {
+    "catalog": "t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154",
+    "profile": "pandas302",
+    "settings": {
+      "sep": ";",
+      "thousands": ","
+    },
+    "entries": 32,
+    "bytes": 927,
+    "milliseconds": [
+      236,
+      246,
+      252,
+      243,
+      245,
+      246,
+      247,
+      245,
+      245
+    ],
+    "median_ms": 245,
+    "peak_worker_bytes": 94519296,
+    "distinct": {
+      "8": 4,
+      "16": 5,
+      "32": 9
+    }
+  },
+  {
+    "catalog": "t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154",
+    "profile": "pandas303",
+    "settings": {},
+    "entries": 32,
+    "bytes": 927,
+    "milliseconds": [
+      243,
+      238,
+      241,
+      239,
+      238,
+      246,
+      250,
+      275,
+      242,
+      241
+    ],
+    "median_ms": 241.5,
+    "peak_worker_bytes": 94732288,
+    "distinct": {
+      "8": 3,
+      "16": 4,
+      "32": 7
+    }
+  },
+  {
+    "catalog": "t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154",
+    "profile": "pandas302",
+    "settings": {
+      "sep": ";",
+      "thousands": ","
+    },
+    "entries": 256,
+    "bytes": 31929,
+    "milliseconds": [
+      334,
+      352,
+      347,
+      345,
+      331,
+      343,
+      340,
+      342,
+      338
+    ],
+    "median_ms": 342,
+    "peak_worker_bytes": 96288768,
+    "distinct": {
+      "8": 4,
+      "16": 5,
+      "32": 9,
+      "64": 11,
+      "128": 12,
+      "256": 12
+    }
+  },
+  {
+    "catalog": "t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154",
+    "profile": "pandas303",
+    "settings": {},
+    "entries": 256,
+    "bytes": 31929,
+    "milliseconds": [
+      339,
+      352,
+      336,
+      351,
+      332,
+      341,
+      340,
+      351,
+      352,
+      343
+    ],
+    "median_ms": 342.0,
+    "peak_worker_bytes": 96059392,
+    "distinct": {
+      "8": 3,
+      "16": 4,
+      "32": 7,
+      "64": 10,
+      "128": 10,
+      "256": 10
+    }
+  }
+]

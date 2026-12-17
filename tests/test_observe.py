@@ -109,3 +109,16 @@ def test_small_search_and_replay(tmp_path, monkeypatch):
     matches = classes(patterns)[source]
     assert nearest(source, patterns, 1) == matches[:1]
     assert replay(tier.replay_id(identify(op), matches[0])) == source[0]
+
+
+@pytest.mark.target("pandas", "3.0.2")
+def test_conversion_overflow_preserves_batch():
+    source = b"x\n" + b"8" * 309 + b"\n"
+    for engine in ("c", "python"):
+        readings = run(
+            "pandas302", engine, {"sep": ";", "thousands": ","}, [source, b"x\n4\n"]
+        )
+        assert [item.outcome.value for item in readings.observations] == [
+            "overflow",
+            "ok",
+        ]

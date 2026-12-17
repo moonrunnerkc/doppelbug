@@ -60,3 +60,14 @@ measurements. Modern text IDs encode the binary index as lowercase hex.
 Tier 8 requires one byte. Tiers 12 and 16 require two bytes, big-endian.
 A binary index alone requires prior agreement on catalog and operation
 profile and cannot convey a complete report.
+
+## Localization
+
+After symptom confirmation, bisect complete logical CSV records, preserve
+the header and probe each proposed reduction. Latin-1 is used only to map
+bytes to stream positions while locating record boundaries. Check the
+reduced trigger with neutral padding at its original row before projecting
+columns. If the padding changes the symptom, retain the full source.
+Invalid or ragged records have no comparable structured validation panel.
+The embedding may lose context even if a symptom survives. Use the separate
+scoring predicate to check the submitted example.

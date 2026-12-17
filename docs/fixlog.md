@@ -13,3 +13,14 @@ Use a fixed scratch filename and set header, quote, escape and delimiter
 explicitly in the explicit dialect, retaining type inference. The two
 DuckDB smoke tests exercise these reads. Both issues were reproduced
 in isolated interpreters before integration. No frozen artifacts exist.
+
+## 2026-12-16, large integer conversion
+
+Public tier 8 preparation stopped at a wide row on pandas 3.0.2.
+An isolated one-column file with 309 repeated nonzero digits, semicolon
+delimiter and comma grouping reproduced OverflowError in both engines.
+The worker treated conversion overflow as an infrastructure error.
+Classify target overflow explicitly. A reference overflow leaves the
+comparison unavailable. The following batch member must still run.
+The regression test test_conversion_overflow_preserves_batch failed
+with infrastructure_failure before the change. No freeze was affected.
