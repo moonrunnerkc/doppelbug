@@ -43,9 +43,7 @@ def serve() -> None:
         if (pa.cpu_count(), pa.io_thread_count()) != (1, 1):
             raise RuntimeError
     for handle in handles:
-        observation = observe(
-            library, engine, options, read_handle(handle), mode == "smoke"
-        )
+        observation = observe(library, engine, options, read_handle(handle), mode)
         print(json.dumps([VERSION, observation]))
 
 

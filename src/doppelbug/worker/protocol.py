@@ -9,7 +9,7 @@ READERS = {
     "duckdb": ("auto", "explicit"),
     "pyarrow": ("read_csv",),
 }
-MODES = ("read", "smoke")
+MODES = ("read", "smoke", "compare")
 MAX_BATCH = 256
 MAX_INPUT = 512 * 1024 * 1024
 VERSION = 1
