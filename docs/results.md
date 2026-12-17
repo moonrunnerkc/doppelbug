@@ -45,6 +45,24 @@ This control is distinct from the two scored release pairs. No frozen
 pairwise split, merge or collision statistics exist. The zero observed
 errors on two known families give little information about error rates.
 
+### Replay after the reader changes
+
+The [reader regression run](../bench/reader-dev.json) at revision
+`c803a5f` used the same Mac, warm timing boundaries, 200,000-row
+stand-ins and endpoint checks. Use this file for IDs after the
+[parser adapter change](fixlog.md#2026-12-17-parser-exceptions-and-large-duckdb-inputs).
+The earlier IDs stay bound to their original worker code.
+
+| Input | Adaptive ms | Repeat ms | Exhaustive ms | Probes per run | Independent score |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Grouping | 18379 | 18629 | 18682 | 9 | L3 |
+| Embedded NUL | 25071 | 25110 | 25366 | 10 | L3 |
+
+Both IDs replayed with difference mask 20. For each case the adaptive
+and repeated report digests were identical. Decisions, endpoint pairs,
+scores and probe counts matched the earlier measurements for every
+method. These are repeated observations of the same two cases.
+
 ## Catalog saturation
 
 The [full public sweep](../bench/diversity.json) at revision `950faaf`
