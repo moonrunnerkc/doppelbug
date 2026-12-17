@@ -1,0 +1,10 @@
+profile = "pandas302"
+operation = "read_csv"
+engine = "c"
+reference = "python"
+failure = "dtype_value"
+input = "near.csv"
+
+[kwargs]
+sep = ";"
+thousands = ","

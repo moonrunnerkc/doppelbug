@@ -32,3 +32,12 @@ dataclass annotations alone did not validate values. The new regression
 test test_summary_rejects_unapproved_fields failed before validation.
 Check decision, tier 8 ID, index, level and distinct probe coordinates
 at construction. Refusals cannot contain IDs. No frozen artifact changed.
+
+## 2026-12-17, disposable ledger integrity
+
+A synthetic interruption test showed that a changed case count could
+extend a resumed run. The original completion marker also failed to
+bind the recorded submission and verdict. Bind the count on first use
+and verify content digests before crediting completed records.
+test_changed_submission_or_case_count_blocks_resume failed before the
+change and passes after it. No real ledger or frozen artifact exists.

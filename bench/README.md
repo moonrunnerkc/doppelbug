@@ -65,3 +65,20 @@ vectors. The second uses only known synthetic samples.
 sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.diversity
 sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.legacy_modern
 ```
+
+## Isolation and disclosure diagnostics
+
+The [inventory and run claim](integrity.py) are exercised only by
+[disposable tests](../tests/test_integrity.py). The tests cover changed
+files, duplicate and simultaneous claims, changed submission bytes and
+interruption during scoring. They do not qualify a real cohort or
+constitute an end-to-end sealed evaluator.
+
+The [disclosure diagnostic](disclosure.py) follows the
+[separate sample design](../docs/pilot.md#exploratory-disclosure-sample).
+It aggregates synthetic source attributes locally and never needs
+held-out files.
+
+```sh
+sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.disclosure
+```

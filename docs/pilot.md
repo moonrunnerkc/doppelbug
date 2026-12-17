@@ -98,3 +98,27 @@ within 120 seconds on the designated Mac. Ties fail strict comparisons.
 Use FAIL for a measured miss, INCONCLUSIVE for missing evidence and INVALID
 for compromised integrity. Report all criteria and uncertainty even for zero
 observed errors.
+
+## Exploratory disclosure sample
+
+Before measuring disclosure use 8 source families with 2 generated
+members apiece. This is a separate, small diagnostic experiment.
+Use seed 40194 and one fixed pandas 3.0.2 C versus Python comparison.
+Pair families by coarse shape (decimal, grouping, NUL or slash) and
+use even family indices for training, odd for testing. Members vary in
+length, width, numeric range and comma versus period marker. These
+families can share trigger mechanisms. Generalization to unrelated
+mechanisms cannot be inferred.
+
+For each attribute compare the complete ID or absence, the original
+file's complete discovery vector, the refusal or acceptance reason and
+the whole report treated as one categorical outcome. The source fingerprint
+is a hypothetical disclosure channel. Group identical reports by their
+content digest locally. Use corrected entropy H = empirical entropy +
+(k - 1) / (2 n ln 2), where k is occupied categories. Compute mutual
+information as H(X) + H(Y) - H(X,Y). Do not clip finite-sample estimates.
+Fit a separate majority label within each output category, breaking ties
+by lower label. For unseen outputs predict the overall training majority.
+Resample families within train and test separately for 500 bootstrap
+replicates, reporting empirical 2.5 and 97.5 percentiles. These intervals
+are descriptive given four families per split.
