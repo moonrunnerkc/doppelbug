@@ -47,3 +47,15 @@ these families, the signed exponent and NUL control from held-out work.
 The script can abort on exceptions. It conflates types and values,
 compares different file sizes, and binds neither version nor configuration
 in its index. The experiment supplies regression evidence only.
+
+## Apple Silicon controls
+
+All 255 signatures were unchanged after inserting each public cell into
+the 10,000-row context. The C reader on 2.2.3 treated slash as a grouping
+marker for U+202F and U+012F. With a real U+202F character it preserved
+text while Python returned the grouped integer. For 2,7 with semicolon
+delimiter and U+062C, the C reader returned 27 as thousands and 2.7 as
+decimal. Letter k with decimal U+066B also produced 2.7 from 2k7.
+Both readers rejected decimal="::" and accepted equal comma markers.
+The legacy NUL prefix truncation disappears by 3.1.2.
+See [development collection](../bench/COLLECTION.md) for release checks.

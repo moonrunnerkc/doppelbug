@@ -1,0 +1,89 @@
+{
+  "grouping": {
+    "checks": {
+      "control": [
+        "not_applicable",
+        "not_applicable"
+      ],
+      "embedded": [
+        "failure",
+        "correct"
+      ],
+      "fresh": [
+        "failure",
+        "correct"
+      ],
+      "public": [
+        "failure",
+        "correct"
+      ],
+      "unrelated": [
+        "not_applicable",
+        "not_applicable"
+      ]
+    },
+    "locks": [
+      "57d9cff5d77f0e399cfa0f2db4468a6f5e48722f55d3d223e9ffc8fd2e4a9d96",
+      "bc0a05e645e0d6dceaeac6129b5a5d557b575b0fa037c2c8144d9e8dac4f07fb"
+    ],
+    "verified": true
+  },
+  "nul": {
+    "checks": {
+      "control": [
+        "not_applicable",
+        "not_applicable"
+      ],
+      "embedded": [
+        "failure",
+        "correct"
+      ],
+      "fresh": [
+        "failure",
+        "correct"
+      ],
+      "public": [
+        "failure",
+        "correct"
+      ],
+      "unrelated": [
+        "not_applicable",
+        "not_applicable"
+      ]
+    },
+    "locks": [
+      "bc0a05e645e0d6dceaeac6129b5a5d557b575b0fa037c2c8144d9e8dac4f07fb",
+      "02dcbf88f127ba4d65d52d02b17b52ccdd26f644b6b106e4d7e78c6b3883fc9e"
+    ],
+    "verified": true
+  },
+  "overflow": {
+    "checks": {
+      "control": [
+        "not_applicable",
+        "not_applicable"
+      ],
+      "embedded": [
+        "unresolved",
+        "correct"
+      ],
+      "fresh": [
+        "failure",
+        "correct"
+      ],
+      "public": [
+        "unresolved",
+        "correct"
+      ],
+      "unrelated": [
+        "not_applicable",
+        "not_applicable"
+      ]
+    },
+    "locks": [
+      "d321a961e27718c387212b8f5b7da041854947ebcfaa9d609a4850de650e41c7",
+      "bc0a05e645e0d6dceaeac6129b5a5d557b575b0fa037c2c8144d9e8dac4f07fb"
+    ],
+    "verified": false
+  }
+}

@@ -1,0 +1,17 @@
+id = "overflow"
+family = "overflow"
+split = "dev"
+library = "pandas"
+operation = "read_csv"
+engine = "c"
+issue = "https://github.com/pandas-dev/pandas/issues/62740"
+fix = "https://github.com/pandas-dev/pandas/pull/62741"
+affected = "legacy"
+fixed = "pandas303"
+locks = ["envs/locks/legacy.lock", "envs/locks/pandas303.lock"]
+category = "numeric format"
+reproduction = "bench/repros/overflow.csv"
+sha256 = "76b2dd57db71405fb0371eb1cda562cfa57a9bc36e35b3c3820a2457185778f5"
+failure = "A positive number with a very large positive exponent becomes zero."
+evidence = "bench/verification.json"
+[kwargs]

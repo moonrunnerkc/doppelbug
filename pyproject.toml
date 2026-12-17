@@ -27,4 +27,5 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 addopts = "--disable-socket --hypothesis-seed=40191"
 testpaths = ["tests"]
+pythonpath = ["."]
 markers = ["target(library, version): real worker environment"]

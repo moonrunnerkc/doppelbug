@@ -70,3 +70,10 @@ class Observation:
                 ):
                     return cls(outcome, record[1])
         raise Rejected(Failure.WORKER)
+
+
+class Verdict(str, Enum):
+    FAIL = "failure"
+    PASS = "correct"
+    ABSENT = "not_applicable"
+    OTHER = "unresolved"
