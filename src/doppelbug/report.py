@@ -8,7 +8,7 @@ from pathlib import Path
 
 from doppelbug.case import operations
 from doppelbug.disclosure import scan
-from doppelbug.envs import interpreter, profile
+from doppelbug.envs import SETTINGS, SPECS, interpreter, profile
 from doppelbug.export import (
     Failure,
     Operation,
@@ -21,12 +21,43 @@ from doppelbug.export import (
 from doppelbug.worker import supervise
 
 
+def expected_output(op: Operation) -> str:
+    return str(op.symptom.differences) if op.reference else op.symptom.outcome.value
+
+
 def standalone(op: Operation, synthetic: Synthetic) -> bytes:
-    if op not in operations(op.profile) or not op.reference:
+    if op not in operations(op.profile):
         raise Rejected(Failure.EXPORT)
-    code = Path(__file__).with_name("observe.py").read_text()
     payload = base64.b64encode(synthetic.content).decode()
     settings = dict(op.settings)
+    if not op.reference:
+        library = SPECS[op.profile]["library"]
+        adapter = Path(__file__).parent / "targets/parser.py"
+        return (
+            adapter.read_text()
+            + f'''
+import base64
+import os
+import tempfile
+import time
+from contextlib import chdir
+from pathlib import Path
+
+os.environ.update({SETTINGS!r})
+time.tzset()
+os.umask(0o077)
+configure({library!r}, {op.engine!r})
+csv_bytes = base64.b64decode("{payload}")
+with tempfile.TemporaryDirectory() as scratch, chdir(scratch):
+    if {library!r} == "duckdb":
+        Path("0").write_bytes(csv_bytes)
+    observed, _ = parse({library!r}, {op.engine!r}, {settings!r}, csv_bytes, 0)
+print(observed)
+if observed != {expected_output(op)!r}:
+    raise SystemExit(1)
+'''
+        ).encode()
+    code = Path(__file__).with_name("observe.py").read_text()
     return (
         code
         + f'''
@@ -54,7 +85,7 @@ def independent(op: Operation, synthetic: Synthetic) -> bool:
         status, _, output = supervise(
             [str(interpreter(op.profile)), "-I", "repro.py"], directory, b"", 60
         )
-        return status == 0 and output == f"{op.symptom.differences}\n".encode()
+        return status == 0 and output == f"{expected_output(op)}\n".encode()
 
 
 def publish(
@@ -86,6 +117,11 @@ def publish(
         evidence.update(environment=descriptor, operation=asdict(op))
         files["repro.py"] = standalone(op, synthetic)
         packages = " ".join(descriptor["packages"])
+        call = (
+            f"pandas.read_csv with {op.engine} versus {op.reference}"
+            if op.reference
+            else f"{SPECS[op.profile]['library']} CSV reader ({op.engine})"
+        )
         report.extend(
             [
                 f"Public replay ID `{summary.identifier}` selects the original catalog file.",
@@ -103,8 +139,10 @@ def publish(
                 ".venv/bin/python -I repro.py",
                 "```",
                 "",
-                f"pandas.read_csv with {op.engine} versus {op.reference} and settings `{canonical(dict(op.settings)).decode()}` printed {op.symptom.differences}.",
-                "The difference bits are 1 shape, 2 header, 4 dtype, 8 null and 16 value.",
+                f"{call} and settings `{canonical(dict(op.settings)).decode()}` printed {expected_output(op)}.",
+                "The difference bits are 1 shape, 2 header, 4 dtype, 8 null and 16 value."
+                if op.reference
+                else "The parser exception family identifies the symptom only.",
                 "The standalone bytes below were reduced after selection. Replay always regenerates the original entry.",
                 "",
                 f"Escaped bytes `{synthetic.content!r}`",

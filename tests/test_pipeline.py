@@ -92,3 +92,33 @@ def test_standalone_and_replay(tmp_path):
     assert actual.stdout == b"20\n" and not actual.stderr
     assert json.loads(cli("replay", summary["identifier"]).stdout)["differences"] == 20
     assert "serialized_bytes" in json.loads(cli("disclose", dest).stdout)
+
+
+@pytest.mark.target("polars", "1.27.1")
+@pytest.mark.parametrize("engine", ["read_csv", "scan_csv"])
+def test_parser_reproduction(tmp_path, engine):
+    source = tmp_path / "integers.csv"
+    source.write_bytes(b"DBPRIVATE_" + b"h" * 16 + b"\n-9223372036854775901\n")
+    spec = tmp_path / "case.toml"
+    spec.write_text(
+        f'profile="polars"\nengine="{engine}"\noperation="{engine}"\nfailure="parser"\ninput="integers.csv"\n'
+    )
+    dest = tmp_path / "report"
+    response = cli("reproduce", spec, "--output", dest)
+    assert response.returncode == 0 and not response.stderr
+    summary = json.loads(response.stdout)
+    assert summary["decision"]["level"] == 2
+    assert summary["decision"]["reason"] == "accepted"
+    source.unlink()
+    assert (
+        json.loads(cli("replay", summary["identifier"]).stdout)["outcome"] == "parser"
+    )
+    for artifact in dest.iterdir():
+        scan(artifact.read_bytes())
+    status = subprocess.run(
+        [*SANDBOX, str(interpreter("polars")), "-I", "repro.py"],
+        cwd=dest,
+        capture_output=True,
+        check=True,
+    )
+    assert status.stdout == b"parser\n" and not status.stderr

@@ -35,8 +35,9 @@ The standalone script runs the final synthetic bytes, which may be shorter.
 ## Scope and evidence
 
 Use synthetic files only. The development build supports selected pandas
-C and Python comparisons. PyArrow, DuckDB and Polars have isolated read
-adapters. [Locked profiles](envs/profiles.toml) and [worker isolation](docs/design.md)
+C and Python comparisons and parser exception searches across pandas,
+Polars, DuckDB and PyArrow. Try the [Polars example](examples/demo/README.md#reproducing-a-parser-exception).
+[Locked profiles](envs/profiles.toml) and [worker isolation](docs/design.md)
 were tested on macOS 27.2.1 arm64 and CPython 3.12.13. Use `make check`
 after setup and catalog generation.
 

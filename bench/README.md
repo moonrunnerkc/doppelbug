@@ -82,3 +82,24 @@ held-out files.
 ```sh
 sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.disclosure
 ```
+
+## Reading saved decisions
+
+The [read-only report](report.py) rejects loose result arrays. It checks
+the public method inventory against the checkout and the recorded method
+digest. The inventory covers the parser and matcher, benchmark code,
+protocol, tests, dependency locks and three generated catalog manifests.
+It excludes the inventory itself, the freeze record and private files.
+
+The two freeze fields `method_sha256` and `inventory_sha256` select
+one local run. The reader verifies its claim, case count and completed
+submission and verdict digests. It counts interrupted cases separately
+and never starts or resumes work. A partial run retains the full frozen
+denominator. Only timings marked as collected on the designated Mac can
+support the performance criterion.
+
+[Disposable scoring tests](../tests/test_scoring.py) exercise this format.
+The reader trusts the local evaluator to qualify cases and attest the
+host and independent verdicts. Digests detect changed files under that
+assumption. They cannot authenticate a fabricated study. No real method
+lock or cohort exists in this checkout.

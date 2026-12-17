@@ -109,3 +109,63 @@ def test_env_cli():
     assert not listing.stderr
     for name in SPECS:
         assert profile(name).id.encode() in listing.stdout
+
+
+@pytest.mark.parametrize(
+    "name,engine,invalid",
+    [
+        pytest.param(
+            "polars", engine, b"x\n1,2\n", marks=pytest.mark.target("polars", "1.27.1")
+        )
+        for engine in ("read_csv", "scan_csv")
+    ]
+    + [
+        pytest.param(
+            "duckdb",
+            engine,
+            b"x\n34\xff2\n",
+            marks=pytest.mark.target("duckdb", "1.2.2"),
+        )
+        for engine in ("auto", "explicit")
+    ]
+    + [
+        pytest.param(
+            "arrow",
+            "read_csv",
+            b"x\n1,2\n",
+            marks=pytest.mark.target("pyarrow", "19.0.1"),
+        ),
+        pytest.param(
+            "pandas302", "c", b'x\n"open', marks=pytest.mark.target("pandas", "3.0.2")
+        ),
+    ],
+)
+def test_parser_batch_and_standalone(name, engine, invalid):
+    from doppelbug.case import operations
+    from doppelbug.export import Synthetic
+    from doppelbug.report import independent
+
+    valid = b"x\n1\n"
+    observed = run(name, engine, {}, [valid, invalid, valid])
+    assert observed.observations == (
+        Observation(Symbol.OK),
+        Observation(Symbol.PARSE),
+        Observation(Symbol.OK),
+    )
+    operation = next(
+        op
+        for op in operations(name)
+        if op.engine == engine
+        and not op.settings
+        and op.symptom.outcome == Symbol.PARSE
+    )
+    assert independent(operation, Synthetic(invalid))
+    assert not independent(operation, Synthetic(valid))
+
+
+@pytest.mark.target("duckdb", "1.2.2")
+def test_duckdb_reads_staged_input_above_output_limit():
+    content = b"amount\n" + b"1234567\n" * 131072
+    assert run("duckdb", "auto", {}, [content]).observations == (
+        Observation(Symbol.OK),
+    )

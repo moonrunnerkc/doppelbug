@@ -1,8 +1,12 @@
 """Read-only computation. Never start a parser or a matcher from this module."""
 
 import json
+import tomllib
 from collections import Counter
 from pathlib import Path
+
+from bench.integrity import checked_verdict, method_inventory, run_key
+from doppelbug.export import Failure, Rejected, digest
 
 METHODS = ("adaptive", "type", "layout", "symptom")
 OUTCOMES = ("correct", "wrong", "unresolved", "refusal", "timeout", "infrastructure")
@@ -104,12 +108,87 @@ def compute(rows):
     }
 
 
+def saved_rows(root, verified):
+    freeze = root / "FREEZE.toml"
+    loose = root / "pilot-results.json"
+    if loose.exists() or loose.is_symlink() or freeze.is_symlink():
+        raise Rejected(Failure.CONFIG)
+    if not freeze.exists():
+        return [], 0
+    metadata = tomllib.loads(freeze.read_text())
+    lock = root / "METHOD.json"
+    key = run_key(metadata.get("method_sha256"), metadata.get("inventory_sha256"))
+    inventory = method_inventory(root.parent)
+    if (
+        not 8 <= verified <= 12
+        or lock.is_symlink()
+        or lock.read_bytes() != inventory
+        or digest(inventory) != metadata["method_sha256"]
+    ):
+        raise Rejected(Failure.CONFIG)
+    run = root.parent / ".doppelbug/ledger" / key
+    if run.resolve() != run.absolute():
+        raise Rejected(Failure.CONFIG)
+    if not run.exists():
+        return [], 0
+    allowed = {"claim", "count", *map(str, range(N))}
+    if (
+        (run / "claim").is_symlink()
+        or (run / "count").is_symlink()
+        or (run / "claim").read_bytes() != key.encode()
+        or (run / "count").read_bytes() != str(N).encode()
+        or any(p.name not in allowed for p in run.iterdir())
+    ):
+        raise Rejected(Failure.CONFIG)
+    rows = []
+    libraries = Counter()
+    interrupted = 0
+    for index in range(N):
+        case = run / str(index)
+        if case.is_symlink() or (case.exists() and not case.is_dir()):
+            raise Rejected(Failure.CONFIG)
+        if not case.exists():
+            continue
+        if (case / "complete").is_symlink():
+            raise Rejected(Failure.CONFIG)
+        if not (case / "complete").exists():
+            interrupted += 1
+            continue
+        row = json.loads(checked_verdict(case))
+        if (
+            not isinstance(row, dict)
+            or row.get("index") != index
+            or row.get("library") not in ("pandas", "polars", "duckdb", "pyarrow")
+        ):
+            raise Rejected(Failure.CONFIG)
+        libraries[row["library"]] += 1
+        if row.get("designated_mac") is not True:
+            row["warm_ms"] = None
+        rows.append(row)
+    if max(libraries.values(), default=0) > 18 or (
+        len(rows) == N and len(libraries) < 3
+    ):
+        raise Rejected(Failure.CONFIG)
+    return rows, interrupted
+
+
 def report():
     root = Path(__file__).parent
-    development = json.loads((root / "verification.json").read_bytes())
-    evidence = root / "pilot-results.json"
-    summary = compute(json.loads(evidence.read_bytes()) if evidence.is_file() else [])
-    summary["development_verified"] = sum(
-        item["verified"] is True for item in development.values()
-    )
+    try:
+        development = json.loads((root / "verification.json").read_bytes())
+        if not isinstance(development, dict) or not all(
+            isinstance(item, dict) and type(item.get("verified")) is bool
+            for item in development.values()
+        ):
+            raise Rejected(Failure.CONFIG)
+        verified = sum(item["verified"] for item in development.values())
+        rows, interrupted = saved_rows(root, verified)
+        summary = compute(rows)
+        summary["interrupted"] = interrupted
+        summary["completed"] = len(rows)
+        if (root / "FREEZE.toml").is_file():
+            summary["enrolled"] = N
+        summary["development_verified"] = verified
+    except (Rejected, OSError, ValueError, RecursionError):
+        summary = {"status": "INVALID", "denominator": N}
     return summary

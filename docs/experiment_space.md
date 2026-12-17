@@ -4,7 +4,12 @@ Use the [locked profiles](../envs/profiles.toml). The search operation
 is the user-specified installed profile. No scoring boundary selects a
 probe. The development matcher supports exact named pandas C versus
 Python differences on the same release and target parser exceptions.
-Other adapters currently support smoke reads and parser observations.
+Exception searches run on all four libraries with the same invariance
+and validation requirements. A matched exception can be expected behavior.
+Polars compute and shape failures, DuckDB invalid input and conversion
+failures, Arrow invalid input and pandas parser exceptions share the
+parser symbol. Empty input and decoding exceptions have separate symbols
+when distinguished by the library.
 A reference reader can be wrong.
 
 The [ordered matrix](../src/doppelbug/fingerprint.py) starts with the

@@ -16,11 +16,13 @@ only scope. SQL, Parquet, JSON and Excel are excluded.
 ## Comparisons and coverage
 
 The end-to-end acceptance path currently compares pandas C and Python
-readers on one installed release. The other isolated readers have smoke
-coverage. PyArrow and the pandas PyArrow engine share implementation.
+readers on one installed release. All four libraries support a declared
+parser exception. The [Polars example](../examples/demo/integers.toml)
+exercises this path. A malformed file may lack comparable structured
+perturbations. PyArrow and the pandas PyArrow engine share implementation.
 Cross-environment comparison of arbitrary cells is unavailable.
-Only supported presets enter reports. Parser-only cases lack a standalone
-validation path. Malformed files can yield insufficient evidence.
+Only supported presets enter reports. A common exception family may
+group unrelated failures.
 Localization preserves a declared symptom, which may lose the cause.
 The two release endpoints establish a bracket. No Python fix-line
 coverage has been measured.

@@ -10,6 +10,50 @@ from pathlib import Path
 from doppelbug.export import Failure, Rejected, canonical, digest
 
 
+def method_inventory(root: Path) -> bytes:
+    """Hash public method inputs only. Exclude the lock and freeze record."""
+    names = {
+        "pyproject.toml",
+        "uv.lock",
+        "envs/profiles.toml",
+        "docs/pilot.md",
+        "docs/experiment_space.md",
+        "bench/COLLECTION.md",
+        "bench/verification.json",
+        "src/doppelbug/thresholds.toml",
+        *(f".doppelbug/catalog/tier-{tier}.json" for tier in (8, 12, 16)),
+    }
+    for pattern in (
+        "src/doppelbug/**/*.py",
+        "envs/locks/*.lock",
+        "tests/*.py",
+        "bench/*.py",
+        "bench/baselines/*.py",
+        "bench/predicates/*.py",
+        "bench/privateworld/*.py",
+    ):
+        paths = list(root.glob(pattern))
+        if not paths:
+            raise Rejected(Failure.CONFIG)
+        names.update(p.relative_to(root).as_posix() for p in paths)
+    inventory = {}
+    for name in sorted(names):
+        path = root / name
+        if path.resolve() != path.absolute() or not path.is_file():
+            raise Rejected(Failure.CONFIG)
+        inventory[name] = digest(path.read_bytes())
+    return canonical(inventory) + b"\n"
+
+
+def run_key(method: str, inventory: str) -> str:
+    if not all(
+        isinstance(value, str) and re.fullmatch("[a-f0-9]{64}", value)
+        for value in (method, inventory)
+    ):
+        raise Rejected(Failure.CONFIG)
+    return digest(canonical([method, inventory]))
+
+
 def commitment(root: Path) -> str:
     """Bind every relative name and byte without exposing per-file records."""
     if root.is_symlink() or not root.is_dir():
@@ -51,15 +95,13 @@ def record_once(path: Path, content: bytes) -> None:
 @contextmanager
 def claim(parent: Path, method: str, inventory: str, *, resume: bool = False):
     """A permanent claim identifies one immutable pair. Only one owner may resume."""
-    if not all(re.fullmatch("[a-f0-9]{64}", value) for value in (method, inventory)):
-        raise Rejected(Failure.CONFIG)
+    key = run_key(method, inventory)
     if (
         parent.is_symlink()
         or parent.stat().st_mode & 0o077
         or parent.stat().st_uid != os.getuid()
     ):
         raise Rejected(Failure.CONFIG)
-    key = digest(canonical([method, inventory]))
     run = parent / key
     if not resume:
         run.mkdir(mode=0o700)
@@ -73,6 +115,21 @@ def claim(parent: Path, method: str, inventory: str, *, resume: bool = False):
     with (run / "claim").open("rb") as handle:
         fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield run
+
+
+def checked_verdict(case: Path) -> bytes:
+    for name in ("submission", "digest", "verdict", "complete"):
+        path = case / name
+        if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
+            raise Rejected(Failure.CONFIG)
+    with (case / "submission").open("rb") as submission:
+        checksum = hashlib.file_digest(submission, "sha256").hexdigest()
+    verdict = (case / "verdict").read_bytes()
+    if (case / "digest").read_bytes() != checksum.encode() or (
+        case / "complete"
+    ).read_bytes() != digest(verdict).encode():
+        raise Rejected(Failure.CONFIG)
+    return verdict
 
 
 def evaluate(run: Path, count: int, submit, score):
@@ -92,12 +149,7 @@ def evaluate(run: Path, count: int, submit, score):
         if case.exists():
             marker = case / "complete"
             if marker.is_file():
-                frozen = (case / "submission").read_bytes()
-                verdict = (case / "verdict").read_bytes()
-                if (case / "digest").read_bytes() != digest(
-                    frozen
-                ).encode() or marker.read_bytes() != digest(verdict).encode():
-                    raise Rejected(Failure.CONFIG)
+                checked_verdict(case)
                 complete += 1
             else:
                 interrupted += 1

@@ -53,3 +53,35 @@ delimiting. The worker already accepts those options. The regression
 passes with both pairs. The population, thresholds and grammar are
 unchanged. Existing full IDs require their original source revision
 because case code is part of the profile hash. No freeze exists.
+
+## 2026-12-17, parser exceptions and large DuckDB inputs
+
+Polars ComputeError and DuckDB InvalidInputException escaped the worker
+and discarded subsequent batch observations. The prior adapter normalized
+only a subset of the libraries' exceptions. DuckDB also copied its staged
+input to a second file subject to the output limit. It failed on a valid
+CSV just over 1 MiB. Parser cases reaching report generation had no
+standalone implementation.
+
+Classify known reader exceptions at the parse call, keep configuration
+errors separate and let DuckDB read its existing handle. Share the adapter
+with standalone scripts. Require the same full evidence as for differential
+cases. The six batch and standalone checks and the larger DuckDB input
+in [worker tests](../tests/test_workers.py) failed before this change and
+passed afterward. [CLI tests](../tests/test_pipeline.py) cover Polars
+eager and lazy replay after source removal. Worker and operation hashes
+changed. Earlier IDs require the recorded revisions. No frozen artifacts
+were affected.
+
+## 2026-12-17, unverified score arrays
+
+A file containing 30 favorable rows could produce PASS without a
+method lock, a cohort or a run. The report trusted a per-row flag and
+read a loose array. The regression test_unbound_rows_cannot_certify_a_pilot
+failed before the correction and passed after it.
+
+Require the public method inventory, both freeze commitments, a matching
+run claim and checked submission and verdict digests. Exercise a complete
+synthetic run, interrupted scoring and modified files in
+[scoring tests](../tests/test_scoring.py). The real pilot has no freeze,
+no measured cases and no affected artifacts.
