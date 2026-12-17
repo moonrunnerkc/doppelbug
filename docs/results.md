@@ -70,7 +70,7 @@ use the zero-based [grammar alternatives](../src/doppelbug/generator/__init__.py
 For example, ordinary integers and signed leading zeros never produced
 a difference on either profile. This only covers these matrix settings.
 
-## Stress and disclosure
+## Stress test
 
 The [stress run](../bench/stress.json) used the grouping stand-in at
 10,000,000 rows (167,659,355 bytes). On the same Mac, wait4 reported
@@ -90,6 +90,42 @@ eight-bit worst-case capacity conditional on the agreed descriptors,
 not measured joint information. No held-out privacy or performance
 criterion can be certified. See [limits](limitations.md) and
 [related work](related_work.md).
+
+## Exploratory disclosure
+
+The [synthetic sample](pilot.md#exploratory-disclosure-sample) used
+revision `36e7687` on the same Mac. This revision changed the locale
+presets and replay profile hash. Use the earlier recorded revision for
+the development IDs above. The [diagnostic](../bench/README.md#isolation-and-disclosure-diagnostics)
+trained on eight files from four families and tested on eight files
+from four other families. Each split included all four coarse shapes.
+No held-out defects were used.
+
+The table gives test accuracy as correct predictions out of eight.
+The ID includes absence. The reason includes acceptance. The complete
+report is a single categorical observation. The original discovery
+vector is a hypothetical channel that the report does not publish.
+
+| Source attribute | Training majority | ID | Reason | Whole report | Original vector |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Value shape | 2 | 2 | 4 | 2 | 8 |
+| Four columns | 6 | 6 | 6 | 6 | 5 |
+| Ten rows | 4 | 6 | 6 | 6 | 6 |
+| Higher numeric range | 3 | 3 | 3 | 3 | 4 |
+| Comma grouping | 3 | 3 | 3 | 3 | 6 |
+
+The [aggregate estimates](../bench/disclosure.json) give the point
+estimate followed by the 2.5 and 97.5 percentiles of 500 family
+bootstrap replicates. For the ten-row indicator, the whole report
+yielded 0.339 estimated bits (0.092 to 0.652) and accuracy of 0.75
+(0.25 to 0.875). Majority accuracy was 0.50 (0.125 to 0.875).
+The experiment is too small to establish a reliable advantage.
+
+Miller-Madow estimates use all 16 files. Sparse categories can produce
+negative estimates or estimates above the theoretical maximum, as
+with 2.135 bits for four shapes under the original vector. These are
+estimation errors. Identical prediction scores across channels cannot
+establish that they disclose the same information.
 
 ## Recommendation
 
