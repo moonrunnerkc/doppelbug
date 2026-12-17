@@ -1,0 +1,67 @@
+{
+  "Embedded NUL": {
+    "core_peak_bytes": 96485376,
+    "decision": {
+      "count": 8,
+      "index": 5,
+      "level": 2,
+      "reason": "accepted"
+    },
+    "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.ce0650c134eb4086d8bbcf61368b42850419703b8c7dedf4c6e021f4519df0e3.05",
+    "ms": 15396,
+    "probes": 9,
+    "report_sha256": "6446ee81e0034cb0c46e2f0d7163f135c338eb4437444e6f4816ac8cbfd7f3a3"
+  },
+  "Letter k": {
+    "core_peak_bytes": 96436224,
+    "decision": {
+      "count": 1,
+      "index": 136,
+      "level": 2,
+      "reason": "accepted"
+    },
+    "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.30810ba74b9fabc378d96379af8b1b4126b3ccab88add24d1b64eb7a309ff152.88",
+    "ms": 18626,
+    "probes": 9,
+    "report_sha256": "83dbaf0581318b505a8bfd3959ffdff470b8c17b7e98ff68dd75f1b9734b0c12"
+  },
+  "Ordinary number": {
+    "core_peak_bytes": 95305728,
+    "decision": {
+      "count": 0,
+      "index": null,
+      "level": null,
+      "reason": "no_failure_observed"
+    },
+    "id": null,
+    "ms": 332,
+    "probes": 0,
+    "report_sha256": "4611d56995977da7b4cb8cc6dac4b60bb078885a9a18d5c401809c5cff4cbe0f"
+  },
+  "Signed exponent": {
+    "core_peak_bytes": 96239616,
+    "decision": {
+      "count": 3,
+      "index": 6,
+      "level": 2,
+      "reason": "accepted"
+    },
+    "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.cce2721a452f85ee545106f0c5ab9d482ed719dbcec0825b7fa2c920f786a410.06",
+    "ms": 23959,
+    "probes": 9,
+    "report_sha256": "6bb390636be829705bed83441ec530985821a406fdda2e00956f7f6530c8b8cb"
+  },
+  "Slash": {
+    "core_peak_bytes": 96075776,
+    "decision": {
+      "count": 10,
+      "index": 41,
+      "level": 2,
+      "reason": "accepted"
+    },
+    "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.ce0650c134eb4086d8bbcf61368b42850419703b8c7dedf4c6e021f4519df0e3.29",
+    "ms": 18454,
+    "probes": 9,
+    "report_sha256": "8eb77b9791fb65a787ed990a24c214d4484eb25a22ba335f0329bb31e64e06f1"
+  }
+}

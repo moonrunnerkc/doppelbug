@@ -32,3 +32,24 @@ dataclass annotations alone did not validate values. The new regression
 test test_summary_rejects_unapproved_fields failed before validation.
 Check decision, tier 8 ID, index, level and distinct probe coordinates
 at construction. Refusals cannot contain IDs. No frozen artifact changed.
+
+## 2026-12-17, disposable ledger integrity
+
+A synthetic interruption test showed that a changed case count could
+extend a resumed run. The original completion marker also failed to
+bind the recorded submission and verdict. Bind the count on first use
+and verify content digests before crediting completed records.
+test_changed_submission_or_case_count_blocks_resume failed before the
+change and passes after it. No real ledger or frozen artifact exists.
+
+## 2026-12-17, numeric locale presets
+
+The first development disclosure attempt stopped at case validation.
+The diagnostic requested period grouping alone. That would leave a
+period decimal marker too, and the case vocabulary lacked a paired
+locale preset. test_both_numeric_locales failed on the paired cases.
+Use two explicit reciprocal decimal and grouping pairs with semicolon
+delimiting. The worker already accepts those options. The regression
+passes with both pairs. The population, thresholds and grammar are
+unchanged. Existing full IDs require their original source revision
+because case code is part of the profile hash. No freeze exists.

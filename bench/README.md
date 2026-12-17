@@ -47,11 +47,38 @@ and exhaustive reproduction once, then scores the exact submissions on
 both releases. The masks and the first-symptom example use the same
 predicate. The masks are destroyed with the scratch directory. Report
 equality covers the hashes of every file, including the script.
-Elapsed milliseconds include process startup. Peak bytes are for the
-individual core process. They exclude parser descendants.
+Elapsed milliseconds include process startup. Peak bytes come from Darwin wait4 on the
+individual core process and may include parser descendants.
 
 The second command reads saved evidence only. A missing cohort gives
 INCONCLUSIVE with the planned denominator of 30. The current checkout
 rejects held-out execution. There is no verified inventory, freeze tag
 or runnable sealed evaluator. No development case may fill a missing
 held-out slot.
+
+For additional public diagnostics run these offline after building all
+three manifests. The first command launches eight batches at a time and
+can take several minutes. It counts only complete applicable invariance
+vectors. The second uses only known synthetic samples.
+
+```sh
+sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.diversity
+sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.legacy_modern
+```
+
+## Isolation and disclosure diagnostics
+
+The [inventory and run claim](integrity.py) are exercised only by
+[disposable tests](../tests/test_integrity.py). The tests cover changed
+files, duplicate and simultaneous claims, changed submission bytes and
+interruption during scoring. They do not qualify a real cohort or
+constitute an end-to-end sealed evaluator.
+
+The [disclosure diagnostic](disclosure.py) follows the
+[separate sample design](../docs/pilot.md#exploratory-disclosure-sample).
+It aggregates synthetic source attributes locally and never needs
+held-out files.
+
+```sh
+sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.disclosure
+```
