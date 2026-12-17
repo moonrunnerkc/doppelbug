@@ -1,0 +1,7 @@
+Public example 0x62   CSV 'v\r\n2,7e+1\r\n'
+Setting             C reader          Python reader     Outcome
+default             '2,7e+1'          '2,7e+1'          agree
+thousands U+202F    '2,7e+1'          '2,7e+1'          agree
+decimal U+066B      '2,7e+1'          '2,7e+1'          agree
+decimal comma       27.0              '2,7e+1'          differ
+thousands comma     270.0             '2,7e+1'          differ

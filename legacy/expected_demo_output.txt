@@ -1,0 +1,17 @@
+255 public inputs, 9 distinct observed patterns.
+Each synthetic source has 10,000 rows. Columns show candidate IDs.
+
+Synthetic sample    thousands U+202F      All five settings
+Slash               0x10                  0x10
+Embedded NUL        0x10                  NO MATCH
+Signed exponent     NO DISAGREEMENT       0x62
+Letter k            NO DISAGREEMENT       AMBIGUOUS (3 candidates)
+Ordinary number     NO DISAGREEMENT       NO DISAGREEMENT
+
+Public example 0x10   CSV 'v\r\n2/7\r\n'
+Setting             C reader          Python reader     Outcome
+default             '2/7'             '2/7'             agree
+thousands U+202F    27                '2/7'             differ
+decimal U+066B      '2/7'             '2/7'             agree
+decimal comma       '2/7'             '2/7'             agree
+thousands comma     '2/7'             '2/7'             agree
