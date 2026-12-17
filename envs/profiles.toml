@@ -1,0 +1,15 @@
+[legacy]
+library = "pandas"
+requires = ["pandas==2.2.3", "numpy==2.3.5", "pyarrow==19.0.1"]
+
+[polars]
+library = "polars"
+requires = ["polars==1.27.1"]
+
+[duckdb]
+library = "duckdb"
+requires = ["duckdb==1.2.2"]
+
+[arrow]
+library = "pyarrow"
+requires = ["pyarrow==19.0.1"]
