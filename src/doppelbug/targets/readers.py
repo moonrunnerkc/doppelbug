@@ -77,3 +77,13 @@ def observe(
         if shape != (1, 2):
             raise RuntimeError
     return [Symbol.OK.value, 0]
+
+
+def legacy_pair(text: str, options: dict[str, str]) -> tuple[Any, Any]:
+    import pandas as pd
+
+    left, right = (
+        pd.read_csv(io.StringIO(text), engine=engine, sep=";", **options).iloc[:, 0]
+        for engine in ("c", "python")
+    )
+    return left, right

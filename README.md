@@ -1,7 +1,7 @@
 # Doppelbug
 
 Masking a confidential CSV can remove the parsing failure you need to report.
-This repository starts with a synthetic pandas experiment. It compares two CSV
+The synthetic pandas experiment runs in an isolated worker. It compares two CSV
 readers under five settings and looks up the observed pattern in a public
 catalog. The general matcher and held-out study are planned.
 
@@ -17,8 +17,8 @@ Run the examples offline. Use `make check` for the local verification task.
 
 ```sh
 uv run --offline --no-sync doppelbug env list
-.doppelbug/envs/legacy/bin/python -I legacy/doppelbug.py
-.doppelbug/envs/legacy/bin/python -I legacy/doppelbug.py --replay 62
+uv run --offline --no-sync doppelbug legacy demo
+uv run --offline --no-sync doppelbug legacy replay 62
 ```
 
 Compare the [demo](legacy/expected_demo_output.txt) and

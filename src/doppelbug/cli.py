@@ -2,8 +2,11 @@ import argparse
 import subprocess
 import sys
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Never
 
+from doppelbug import legacy
+from doppelbug.case import local_file
 from doppelbug.envs import SPECS, profile, sync
 from doppelbug.export import Failure, Rejected, Symbol
 from doppelbug.worker import run
@@ -20,11 +23,24 @@ def parser() -> Parser:
     actions = root.add_subparsers(dest="action", required=True)
     env = actions.add_parser("env", help="Provision or inspect isolated readers")
     env.add_argument("command", choices=("sync", "list"))
+    original = actions.add_parser(
+        "legacy", help="Run the original synthetic experiment"
+    ).add_subparsers(dest="command", required=True)
+    original.add_parser("demo")
+    original.add_parser("replay").add_argument("hex_id")
+    original.add_parser("sample").add_argument("--file", type=Path, required=True)
     return root
 
 
 def dispatch(args: argparse.Namespace) -> None:
-    if args.action == "env":
+    if args.action == "legacy":
+        if args.command == "demo":
+            print(legacy.demo())
+        elif args.command == "replay":
+            print(legacy.replay(args.hex_id))
+        else:
+            print(legacy.sample(local_file(args.file, 400).decode()))
+    elif args.action == "env":
         for name, spec in SPECS.items():
             if args.command == "sync":
                 sync(name)
