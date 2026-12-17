@@ -24,6 +24,7 @@ class Symbol(str, Enum):
 class Failure(str, Enum):
     CONFIG = "invalid_configuration"
     ENV = "environment_unavailable"
+    SEALED = "study_not_frozen"
     WORKER = "infrastructure_failure"
     EXPORT = "export_rejected"
     REPLAY = "replay_mismatch"
