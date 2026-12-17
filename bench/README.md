@@ -26,3 +26,8 @@ Keep the oracle separate from generation and selection.
 See [collection](COLLECTION.md) and [enrollment rules](../docs/pilot.md).
 There is no frozen cohort or permission to substitute the development
 denominator for the required unseen cohort.
+
+[Comparators](baselines/__init__.py) replace values by broad type, replace
+ASCII letters and digits while retaining byte layout, or choose the first
+matching symptom. The two masking functions are local transformations of
+a synthetic stand-in and their return values must stay private.

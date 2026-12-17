@@ -61,6 +61,8 @@ def observe(
 ) -> list[object]:
     try:
         frame = read(library, engine, options, content)
+    except OverflowError:
+        return [Symbol.OVERFLOW.value, 0]
     except UnicodeError:
         return [Symbol.ENCODING.value, 0]
     except (ValueError, RuntimeError) as error:
@@ -84,7 +86,7 @@ def observe(
                 {k: v for k, v in options.items() if k != "low_memory"},
                 content,
             )
-        except ValueError:
+        except (ValueError, OverflowError):
             return [Symbol.UNKNOWN.value, 0]
         return [Symbol.OK.value, compare(frame, other)]
     if mode == "smoke":

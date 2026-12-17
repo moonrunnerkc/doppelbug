@@ -14,6 +14,7 @@ class Symbol(str, Enum):
     EMPTY = "empty"
     ENCODING = "encoding"
     VALUE = "value_error"
+    OVERFLOW = "overflow"
     UNKNOWN = "unknown"
     TIMEOUT = "timeout"
     CRASH = "crash"
