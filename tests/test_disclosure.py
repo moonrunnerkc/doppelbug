@@ -20,3 +20,21 @@ def test_population():
     assert all(
         len({attrs[name] for _, _, attrs in samples}) > 1 for name in samples[0][2]
     )
+
+
+def test_both_numeric_locales(tmp_path):
+    from bench.development import write_case
+    from doppelbug.case import load
+
+    for thousands, decimal in ((",", "."), (".", ",")):
+        directory = tmp_path / ("comma" if thousands == "," else "period")
+        directory.mkdir()
+        settings = {"sep": ";", "thousands": thousands, "decimal": decimal}
+        op, _ = load(
+            write_case(
+                directory,
+                {"affected": "pandas302", "kwargs": settings},
+                population(0, 0)[0],
+            )
+        )
+        assert dict(op.settings) == settings

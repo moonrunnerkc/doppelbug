@@ -122,7 +122,11 @@ def experiment():
     for family in range(FAMILIES):
         for member in range(MEMBERS):
             content, registry, attrs = population(family, member)
-            kwargs = {"sep": ";", "thousands": "," if attrs["comma"] else "."}
+            kwargs = {
+                "sep": ";",
+                "thousands": "," if attrs["comma"] else ".",
+                "decimal": "." if attrs["comma"] else ",",
+            }
             with tempfile.TemporaryDirectory() as scratch:
                 directory = Path(scratch).resolve()
                 spec = {"affected": "pandas302", "kwargs": kwargs}

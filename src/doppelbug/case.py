@@ -32,6 +32,8 @@ def local_file(path: Path, limit: int) -> bytes:
 
 
 PRESETS = (
+    {"sep": ";", "thousands": ",", "decimal": "."},
+    {"sep": ";", "thousands": ".", "decimal": ","},
     {},
     {"sep": ";"},
     {"sep": "|"},

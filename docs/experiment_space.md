@@ -37,3 +37,9 @@ Discovery is separate from digit, letter, punctuation and length changes.
 Reserve BOM, line-ending change, final newline toggle, quoting change and
 row duplication exclusively for validation. Require five comparable
 validation results. A missing observation never supports acceptance.
+
+For the separate disclosure comparison, use semicolon delimiting and
+explicit (thousands, decimal) pairs (comma, period) and (period, comma).
+The attribute named comma indicates comma grouping. A single preset
+cannot otherwise distinguish that locale from a default decimal marker
+equal to the requested grouping marker.
