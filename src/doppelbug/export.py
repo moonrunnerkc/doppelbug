@@ -70,3 +70,38 @@ class Observation:
                 ):
                     return cls(outcome, record[1])
         raise Rejected(Failure.WORKER)
+
+
+class Verdict(str, Enum):
+    FAIL = "failure"
+    PASS = "correct"
+    ABSENT = "not_applicable"
+    OTHER = "unresolved"
+
+
+@dataclass(frozen=True)
+class Operation:
+    profile: str
+    engine: str
+    reference: str
+    settings: tuple[tuple[str, str], ...]
+    symptom: Observation
+
+
+class Reason(str, Enum):
+    ACCEPT = "accepted"
+    NO_FAILURE = "no_failure_observed"
+    MISS = "no_candidate"
+    AMBIGUOUS = "ambiguous"
+    VALIDATION = "validation_disagreed"
+    INSUFFICIENT = "insufficient_evidence"
+    BUDGET = "budget_exhausted"
+    REPLAY = "replay_mismatch"
+
+
+@dataclass(frozen=True)
+class Decision:
+    reason: Reason
+    level: int | None
+    count: int = 0
+    index: int | None = None

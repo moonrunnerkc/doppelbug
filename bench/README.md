@@ -1,0 +1,28 @@
+# Development benchmark
+
+Follow the [setup instructions](../README.md). From the checkout root
+on macOS run the independent eligibility harness offline.
+
+```sh
+sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.verify
+```
+
+Compare stdout with [verification.json](verification.json). The harness
+uses the supervisor and adapters without importing the matcher. Each
+[reviewed predicate](predicates/check.py) compares a field with the
+corresponding parsed value. For prefix truncation it checks whether the
+suffix disappears on the affected release and the field is preserved
+on the fixed release. Ordinary and unrelated control files must fall
+outside the trigger class. Each eligible defect also needs a transition
+on a fresh trigger and a seeded [embedding](privateworld/__init__.py).
+
+To score another method locally, call `bench.verify.record(name)` for
+a reviewed development name. After fixing the submission, pass the
+returned specification and a list of candidate byte strings to
+`bench.verify.score`. Count only `TRANSITION` pairs for verified cases.
+An unavailable reader or unresolved result cannot count as success.
+Keep the oracle separate from generation and selection.
+
+See [collection](COLLECTION.md) and [enrollment rules](../docs/pilot.md).
+There is no frozen cohort or permission to substitute the development
+denominator for the required unseen cohort.

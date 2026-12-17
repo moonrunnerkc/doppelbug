@@ -6,6 +6,7 @@ import io
 from typing import Any
 
 from doppelbug.export import Symbol
+from doppelbug.observe import compare
 
 
 def read(library: str, engine: str, options: dict[str, Any], content: bytes) -> Any:
@@ -56,7 +57,7 @@ def read(library: str, engine: str, options: dict[str, Any], content: bytes) -> 
 
 
 def observe(
-    library: str, engine: str, options: dict[str, Any], content: bytes, smoke: bool
+    library: str, engine: str, options: dict[str, Any], content: bytes, mode: str
 ) -> list[object]:
     try:
         frame = read(library, engine, options, content)
@@ -72,8 +73,32 @@ def observe(
         if family is None and isinstance(error, RuntimeError):
             raise
         return [(family or Symbol.UNKNOWN).value, 0]
-    if smoke:
+    if mode == "compare":
+        if library != "pandas" or engine not in ("c", "python"):
+            raise ValueError
+        reference = "python" if engine == "c" else "c"
+        try:
+            other = read(
+                library,
+                reference,
+                {k: v for k, v in options.items() if k != "low_memory"},
+                content,
+            )
+        except ValueError:
+            return [Symbol.UNKNOWN.value, 0]
+        return [Symbol.OK.value, compare(frame, other)]
+    if mode == "smoke":
         shape = (len(frame[2]), len(frame[0])) if library == "duckdb" else frame.shape
         if shape != (1, 2):
             raise RuntimeError
     return [Symbol.OK.value, 0]
+
+
+def legacy_pair(text: str, options: dict[str, str]) -> tuple[Any, Any]:
+    import pandas as pd
+
+    left, right = (
+        pd.read_csv(io.StringIO(text), engine=engine, sep=";", **options).iloc[:, 0]
+        for engine in ("c", "python")
+    )
+    return left, right

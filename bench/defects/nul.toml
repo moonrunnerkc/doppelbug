@@ -1,0 +1,17 @@
+id = "nul"
+family = "nul"
+split = "dev"
+library = "pandas"
+operation = "read_csv"
+engine = "c"
+issue = "https://github.com/pandas-dev/pandas/issues/66524"
+fix = "https://github.com/pandas-dev/pandas/pull/66594"
+affected = "pandas303"
+fixed = "pandas312"
+locks = ["envs/locks/pandas303.lock", "envs/locks/pandas312.lock"]
+category = "encoding"
+reproduction = "bench/repros/nul.bin"
+sha256 = "ed4800b3f4dbc55a4b6af91145286299414a7296019e27737f06311410708552"
+failure = "A numeric prefix replaces a field containing NUL followed by a suffix."
+evidence = "bench/verification.json"
+[kwargs]

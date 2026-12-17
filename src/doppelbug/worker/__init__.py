@@ -82,6 +82,7 @@ def run(
     inputs: list[bytes],
     *,
     smoke: bool = False,
+    compare: bool = False,
     timeout: float = 60,
 ) -> Run:
     python = interpreter(name)
@@ -98,7 +99,7 @@ def run(
         canonical(
             [
                 VERSION,
-                "smoke" if smoke else "read",
+                "smoke" if smoke else "compare" if compare else "read",
                 library,
                 engine,
                 options,

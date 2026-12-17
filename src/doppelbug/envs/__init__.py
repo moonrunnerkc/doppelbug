@@ -100,6 +100,7 @@ def profile(name: str) -> Profile:
     package = ROOT / "src/doppelbug"
     paths = [
         package / "export.py",
+        package / "observe.py",
         *(package / "worker").glob("*.py"),
         *(package / "targets").glob("*.py"),
     ]

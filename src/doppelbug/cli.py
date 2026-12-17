@@ -2,10 +2,16 @@ import argparse
 import subprocess
 import sys
 from collections.abc import Sequence
+from dataclasses import asdict
+from pathlib import Path
 from typing import Never
 
+from doppelbug import legacy
+from doppelbug.case import local_file
+from doppelbug.catalog import TIERS, catalog
 from doppelbug.envs import SPECS, profile, sync
-from doppelbug.export import Failure, Rejected, Symbol
+from doppelbug.export import Failure, Rejected, Symbol, canonical
+from doppelbug.fingerprint import replay
 from doppelbug.worker import run
 from doppelbug.worker.protocol import READERS
 
@@ -20,11 +26,37 @@ def parser() -> Parser:
     actions = root.add_subparsers(dest="action", required=True)
     env = actions.add_parser("env", help="Provision or inspect isolated readers")
     env.add_argument("command", choices=("sync", "list"))
+    original = actions.add_parser(
+        "legacy", help="Run the original synthetic experiment"
+    ).add_subparsers(dest="command", required=True)
+    original.add_parser("demo")
+    original.add_parser("replay").add_argument("hex_id")
+    original.add_parser("sample").add_argument("--file", type=Path, required=True)
+    catalogs = actions.add_parser("catalog").add_subparsers(
+        dest="command", required=True
+    )
+    catalogs.add_parser("build").add_argument(
+        "--tier", type=int, choices=TIERS, required=True
+    )
+    catalogs.add_parser("verify").add_argument("--tier", type=int, choices=TIERS)
+    actions.add_parser("replay").add_argument("identifier")
     return root
 
 
 def dispatch(args: argparse.Namespace) -> None:
-    if args.action == "env":
+    if args.action == "replay":
+        print(canonical(asdict(replay(args.identifier))).decode())
+    elif args.action == "catalog":
+        for tier in (args.tier,) if args.tier else TIERS:
+            print(catalog(tier, build=args.command == "build").id)
+    elif args.action == "legacy":
+        if args.command == "demo":
+            print(legacy.demo())
+        elif args.command == "replay":
+            print(legacy.replay(args.hex_id))
+        else:
+            print(legacy.sample(local_file(args.file, 400).decode()))
+    elif args.action == "env":
         for name, spec in SPECS.items():
             if args.command == "sync":
                 sync(name)
