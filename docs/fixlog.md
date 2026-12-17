@@ -72,3 +72,16 @@ passed afterward. [CLI tests](../tests/test_pipeline.py) cover Polars
 eager and lazy replay after source removal. Worker and operation hashes
 changed. Earlier IDs require the recorded revisions. No frozen artifacts
 were affected.
+
+## 2026-12-17, unverified score arrays
+
+A file containing 30 favorable rows could produce PASS without a
+method lock, a cohort or a run. The report trusted a per-row flag and
+read a loose array. The regression test_unbound_rows_cannot_certify_a_pilot
+failed before the correction and passed after it.
+
+Require the public method inventory, both freeze commitments, a matching
+run claim and checked submission and verdict digests. Exercise a complete
+synthetic run, interrupted scoring and modified files in
+[scoring tests](../tests/test_scoring.py). The real pilot has no freeze,
+no measured cases and no affected artifacts.
