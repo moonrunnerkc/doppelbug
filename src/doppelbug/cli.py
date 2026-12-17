@@ -7,6 +7,7 @@ from typing import Never
 
 from doppelbug import legacy
 from doppelbug.case import local_file
+from doppelbug.catalog import TIERS, catalog
 from doppelbug.envs import SPECS, profile, sync
 from doppelbug.export import Failure, Rejected, Symbol
 from doppelbug.worker import run
@@ -29,11 +30,21 @@ def parser() -> Parser:
     original.add_parser("demo")
     original.add_parser("replay").add_argument("hex_id")
     original.add_parser("sample").add_argument("--file", type=Path, required=True)
+    catalogs = actions.add_parser("catalog").add_subparsers(
+        dest="command", required=True
+    )
+    catalogs.add_parser("build").add_argument(
+        "--tier", type=int, choices=TIERS, required=True
+    )
+    catalogs.add_parser("verify").add_argument("--tier", type=int, choices=TIERS)
     return root
 
 
 def dispatch(args: argparse.Namespace) -> None:
-    if args.action == "legacy":
+    if args.action == "catalog":
+        for tier in (args.tier,) if args.tier else TIERS:
+            print(catalog(tier, build=args.command == "build").id)
+    elif args.action == "legacy":
         if args.command == "demo":
             print(legacy.demo())
         elif args.command == "replay":

@@ -34,3 +34,29 @@ does not prevent arbitrary local reads by malicious native libraries.
 Only use synthetic fixtures during development. Mode 0700 scratch and
 0600 inputs are removed on normal return, exceptions and watchdog abort.
 A hard supervisor kill can leave files behind. Never reuse a stale directory.
+
+## Catalog format
+
+Grammar 1 uses the first eight bytes of SHA-256 as an unsigned big-endian
+word. The input concatenates version, index and independent stream number
+as unsigned big-endian integers of four, eight and four bytes.
+[Tests](../tests/test_catalog.py) pin stream vectors. The low five index
+bits select a feature. Higher bits vary context and parameters. Tiers
+are nested prefixes. No legacy entries or defect records are imported.
+
+Build the public manifests offline from the repository root.
+
+```sh
+uv run --offline --no-sync doppelbug catalog build --tier 8
+uv run --offline --no-sync doppelbug catalog build --tier 12
+uv run --offline --no-sync doppelbug catalog build --tier 16
+uv run --offline --no-sync doppelbug catalog verify
+```
+
+The manifest array position is the zero-based index. Its digest binds
+the grammar source, tier and every entry digest. Verification regenerates
+the entire array. These files describe bytes only. They contain no parser
+measurements. Modern text IDs encode the binary index as lowercase hex.
+Tier 8 requires one byte. Tiers 12 and 16 require two bytes, big-endian.
+A binary index alone requires prior agreement on catalog and operation
+profile and cannot convey a complete report.
