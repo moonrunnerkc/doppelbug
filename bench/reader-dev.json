@@ -1,0 +1,162 @@
+{
+  "grouping": {
+    "adaptive": {
+      "core_peak_bytes": 209911808,
+      "correct": true,
+      "decision": {
+        "count": 1,
+        "index": 3,
+        "level": 2,
+        "reason": "accepted"
+      },
+      "endpoints": [
+        "failure",
+        "correct"
+      ],
+      "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.82475b3c8046934190e04627d63b382d310db6f9e2661500a172faf2db0a9451.03",
+      "ms": 18379,
+      "probes": 9,
+      "report_sha256": "0ffd55440bc092658eaf026203da182b14f366e4ec6f9c52fe39d2778ad668fb"
+    },
+    "exhaustive": {
+      "core_peak_bytes": 210124800,
+      "correct": true,
+      "decision": {
+        "count": 1,
+        "index": 3,
+        "level": 2,
+        "reason": "accepted"
+      },
+      "endpoints": [
+        "failure",
+        "correct"
+      ],
+      "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.82475b3c8046934190e04627d63b382d310db6f9e2661500a172faf2db0a9451.03",
+      "ms": 18682,
+      "probes": 9,
+      "report_sha256": "f0730968b82665bf1bd7d67cd95864adb0d43d830312b81dffa081b4ecc8a086"
+    },
+    "layout": {
+      "correct": true,
+      "endpoints": [
+        "failure",
+        "correct"
+      ],
+      "ms": 600
+    },
+    "repeat": {
+      "core_peak_bytes": 210239488,
+      "correct": true,
+      "decision": {
+        "count": 1,
+        "index": 3,
+        "level": 2,
+        "reason": "accepted"
+      },
+      "endpoints": [
+        "failure",
+        "correct"
+      ],
+      "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.82475b3c8046934190e04627d63b382d310db6f9e2661500a172faf2db0a9451.03",
+      "ms": 18629,
+      "probes": 9,
+      "report_sha256": "0ffd55440bc092658eaf026203da182b14f366e4ec6f9c52fe39d2778ad668fb"
+    },
+    "symptom": {
+      "correct": true,
+      "endpoints": [
+        "failure",
+        "correct"
+      ],
+      "ms": 337
+    },
+    "type": {
+      "correct": false,
+      "endpoints": [
+        "not_applicable",
+        "not_applicable"
+      ],
+      "ms": 223
+    }
+  },
+  "nul": {
+    "adaptive": {
+      "core_peak_bytes": 199032832,
+      "correct": true,
+      "decision": {
+        "count": 8,
+        "index": 4,
+        "level": 2,
+        "reason": "accepted"
+      },
+      "endpoints": [
+        "failure",
+        "correct"
+      ],
+      "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.7ccbb7b356ba9c1752c73c8ef43a90062bb939fe1888c8f2413bbd5767e94cdd.04",
+      "ms": 25071,
+      "probes": 10,
+      "report_sha256": "eba967236f0b9f87fc88cffad5f099d4515875599fe858db9d74b51ab8183989"
+    },
+    "exhaustive": {
+      "core_peak_bytes": 199114752,
+      "correct": true,
+      "decision": {
+        "count": 8,
+        "index": 4,
+        "level": 2,
+        "reason": "accepted"
+      },
+      "endpoints": [
+        "failure",
+        "correct"
+      ],
+      "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.7ccbb7b356ba9c1752c73c8ef43a90062bb939fe1888c8f2413bbd5767e94cdd.04",
+      "ms": 25366,
+      "probes": 10,
+      "report_sha256": "b3687dbc33abd203c9f21466bfdd49df0cde53725784473f417aa0070f545ca5"
+    },
+    "layout": {
+      "correct": true,
+      "endpoints": [
+        "failure",
+        "correct"
+      ],
+      "ms": 606
+    },
+    "repeat": {
+      "core_peak_bytes": 199131136,
+      "correct": true,
+      "decision": {
+        "count": 8,
+        "index": 4,
+        "level": 2,
+        "reason": "accepted"
+      },
+      "endpoints": [
+        "failure",
+        "correct"
+      ],
+      "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.7ccbb7b356ba9c1752c73c8ef43a90062bb939fe1888c8f2413bbd5767e94cdd.04",
+      "ms": 25110,
+      "probes": 10,
+      "report_sha256": "eba967236f0b9f87fc88cffad5f099d4515875599fe858db9d74b51ab8183989"
+    },
+    "symptom": {
+      "correct": true,
+      "endpoints": [
+        "failure",
+        "correct"
+      ],
+      "ms": 340
+    },
+    "type": {
+      "correct": false,
+      "endpoints": [
+        "not_applicable",
+        "not_applicable"
+      ],
+      "ms": 224
+    }
+  }
+}

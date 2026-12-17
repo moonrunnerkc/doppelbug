@@ -50,7 +50,24 @@ equality covers the hashes of every file, including the script.
 Elapsed milliseconds include process startup. Peak bytes come from Darwin wait4 on the
 individual core process and may include parser descendants.
 
-The second command reads saved evidence only. A missing cohort gives
+For the [recorded worker revision](../docs/results.md#replay-after-the-reader-changes),
+the grouping and NUL entries in [reader-dev.json](reader-dev.json)
+each include a full adaptive replay ID. After setup and tier 8 generation
+run these commands from the checkout root to check the original catalog
+bytes. Both should return `ok` with difference mask 20.
+
+```sh
+for family in grouping nul
+do
+    REPLAY_ID=$(uv run --offline --no-sync python -c '
+import json, sys
+print(json.load(sys.stdin)[sys.argv[1]]["adaptive"]["id"])
+' "$family" < bench/reader-dev.json)
+    uv run --offline --no-sync doppelbug replay "$REPLAY_ID"
+done
+```
+
+The `bench report` command reads saved evidence only. A missing cohort gives
 INCONCLUSIVE with the planned denominator of 30. The current checkout
 rejects held-out execution. There is no verified inventory, freeze tag
 or runnable sealed evaluator. No development case may fill a missing
