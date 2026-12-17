@@ -48,7 +48,7 @@ File sizes do not measure that leakage. No differential privacy guarantee.
 
 See the [experiment design](docs/experiment_space.md), [development results](docs/dev_results.md),
 [benchmark](bench/README.md) and [pilot protocol](docs/pilot.md).
-The verified development quota remains unmet. No held-out score exists.
+See the [measured results](docs/results.md) for the development shortfall and stress failure.
 
 ## Original experiment
 

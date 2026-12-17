@@ -64,3 +64,27 @@ Layout-preserving masking and single-symptom retrieval each reproduced
 both transitions. Type masking reproduced neither. The two masks retain
 source information and cannot be exported. These results show no
 comparative advantage for the matcher on this small development set.
+
+## Legacy sources through the modern matcher
+
+[Measured on the same Mac](../bench/legacy-modern.json) with the matcher
+at `fccb3a3`. Each source uses the original 10,000-row context. Declare
+a C versus Python dtype and value difference with thousands U+202F for
+slash, embedded NUL and the ordinary number, decimal comma for the signed
+exponent and decimal U+066B for letter k. These are known examples with
+different declared settings. Timings can include public preparation.
+
+| Example | Modern outcome | Supported members | Discovery probes | Elapsed ms |
+| --- | --- | ---: | ---: | ---: |
+| Slash | L2 index 41 | 10 | 9 | 18454 |
+| Embedded NUL | L2 index 5 | 8 | 9 | 15396 |
+| Signed exponent | L2 index 6 | 3 | 9 | 23959 |
+| Letter k | L2 index 136 | 1 | 9 | 18626 |
+| Ordinary number | no_failure_observed | 0 | 0 | 332 |
+
+The modern grammar includes NUL and accepts equivalent members after
+validation. Letter k now has one supported member in a different catalog.
+The slash and k manifestations remain separate, despite the same known
+Unicode separator family. The legacy one-setting merge of slash and NUL
+does not survive the full legacy matrix. The four modern L2 results are
+behavioral observations only. Do not add them to the defect count.
