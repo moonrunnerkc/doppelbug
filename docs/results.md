@@ -45,6 +45,31 @@ This control is distinct from the two scored release pairs. No frozen
 pairwise split, merge or collision statistics exist. The zero observed
 errors on two known families give little information about error rates.
 
+## Catalog saturation
+
+The [full public sweep](../bench/diversity.json) at revision `950faaf`
+ran the same discovery profiles on nested prefixes of grammar 1.
+The table separates unavailable comparisons from distinct classes.
+An invariance vector here is complete only if all four edits apply
+and return comparable observations. This is a stricter counting rule
+than the acceptance minimum. It excludes most small inputs.
+
+| Profile | Tier | Comparable discovery vectors | Distinct | Target | Complete invariance vectors | Distinct |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Grouping | 8 | 254 | 12 | 8 | 46 | 3 |
+| Grouping | 12 | 4084 | 14 | 16 | 750 | 3 |
+| Grouping | 16 | 65308 | 14 | 32 | 12003 | 3 |
+| NUL | 8 | 256 | 10 | 8 | 38 | 2 |
+| NUL | 12 | 4096 | 11 | 16 | 622 | 2 |
+| NUL | 16 | 65536 | 11 | 32 | 9955 | 2 |
+
+From 256 to 512 entries, grouping added two discovery classes and NUL
+added one. Every subsequent doubling added zero. Both profiles missed
+the larger diversity targets. The recorded always_agree_features arrays
+use the zero-based [grammar alternatives](../src/doppelbug/generator/__init__.py).
+For example, ordinary integers and signed leading zeros never produced
+a difference on either profile. This only covers these matrix settings.
+
 ## Stress and disclosure
 
 The [stress run](../bench/stress.json) used the grouping stand-in at

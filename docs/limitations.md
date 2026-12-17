@@ -25,8 +25,8 @@ Localization preserves a declared symptom, which may lose the cause.
 The two release endpoints establish a bracket. No Python fix-line
 coverage has been measured.
 
-The public byte manifests cover all three tiers. Larger tiers have no
-complete parser or perturbation measurements. Accepted cases must execute
+The [three-tier sweeps](results.md#catalog-saturation) cover only the two
+development profiles. Accepted cases must execute
 the full discovery matrix. An absent trigger, a collision, or a budget
 limit can all prevent useful retrieval.
 
