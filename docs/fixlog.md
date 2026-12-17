@@ -24,3 +24,11 @@ Classify target overflow explicitly. A reference overflow leaves the
 comparison unavailable. The following batch member must still run.
 The regression test test_conversion_overflow_preserves_batch failed
 with infrastructure_failure before the change. No freeze was affected.
+
+## 2026-12-17, evidence summary validation
+
+A constructed summary could contain an arbitrary identifier because the
+dataclass annotations alone did not validate values. The new regression
+test test_summary_rejects_unapproved_fields failed before validation.
+Check decision, tier 8 ID, index, level and distinct probe coordinates
+at construction. Refusals cannot contain IDs. No frozen artifact changed.

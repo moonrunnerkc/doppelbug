@@ -9,9 +9,11 @@ from typing import Never
 from doppelbug import legacy
 from doppelbug.case import local_file
 from doppelbug.catalog import TIERS, catalog
+from doppelbug.disclosure import sizes
 from doppelbug.envs import SPECS, profile, sync
 from doppelbug.export import Failure, Rejected, Symbol, canonical
 from doppelbug.fingerprint import replay
+from doppelbug.pipeline import reproduce
 from doppelbug.worker import run
 from doppelbug.worker.protocol import READERS
 
@@ -40,11 +42,31 @@ def parser() -> Parser:
     )
     catalogs.add_parser("verify").add_argument("--tier", type=int, choices=TIERS)
     actions.add_parser("replay").add_argument("identifier")
+    repro = actions.add_parser("reproduce")
+    repro.add_argument("case", type=Path)
+    repro.add_argument("--output", type=Path, default=Path("reports/latest"))
+    repro.add_argument("--exhaustive", action="store_true")
+    actions.add_parser("disclose").add_argument("directory", type=Path)
     return root
 
 
 def dispatch(args: argparse.Namespace) -> None:
-    if args.action == "replay":
+    if args.action == "reproduce":
+        print(
+            canonical(
+                asdict(reproduce(args.case, args.output, adaptive=not args.exhaustive))
+            ).decode()
+        )
+    elif args.action == "disclose":
+        print(
+            canonical(
+                {
+                    "serialized_bytes": sizes(args.directory),
+                    "joint_leakage": "unmeasured",
+                }
+            ).decode()
+        )
+    elif args.action == "replay":
         print(canonical(asdict(replay(args.identifier))).decode())
     elif args.action == "catalog":
         for tier in (args.tier,) if args.tier else TIERS:

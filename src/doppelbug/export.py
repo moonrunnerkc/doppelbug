@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from enum import Enum
 
@@ -106,3 +107,50 @@ class Decision:
     level: int | None
     count: int = 0
     index: int | None = None
+
+
+@dataclass(frozen=True)
+class Synthetic:
+    content: bytes
+
+
+@dataclass(frozen=True)
+class Summary:
+    decision: Decision
+    trace: tuple[int, ...]
+    identifier: str | None = None
+    schema: int = 1
+
+    def __post_init__(self) -> None:
+        record = self.decision
+        if (
+            type(record) is not Decision
+            or type(record.reason) is not Reason
+            or type(self.trace) is not tuple
+            or type(self.schema) is not int
+            or self.schema != 1
+            or any(type(i) is not int or not 0 <= i < 10 for i in self.trace)
+            or len(set(self.trace)) != len(self.trace)
+            or type(record.count) is not int
+            or not 0 <= record.count <= 256
+            or (
+                record.level is not None
+                and (type(record.level) is not int or not 0 <= record.level <= 2)
+            )
+        ):
+            raise Rejected(Failure.EXPORT)
+        if record.reason == Reason.ACCEPT:
+            if (
+                record.level != 2
+                or record.count < 1
+                or type(record.index) is not int
+                or not 0 <= record.index < 256
+                or not isinstance(self.identifier, str)
+                or not re.fullmatch(
+                    r"db1\.t8-[a-f0-9]{64}\.[a-f0-9]{64}\.[a-f0-9]{2}", self.identifier
+                )
+                or not self.identifier.endswith(f".{record.index:02x}")
+            ):
+                raise Rejected(Failure.EXPORT)
+        elif self.identifier is not None or record.index is not None:
+            raise Rejected(Failure.EXPORT)
