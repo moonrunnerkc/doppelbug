@@ -6,16 +6,17 @@ readers under five settings and looks up the observed pattern in a public
 catalog. The general matcher and held-out study are planned.
 
 From the repository root on macOS arm64 with uv and Python 3.12, prepare the
-legacy environment online.
+[locked reader environments](docs/design.md) online. The legacy profile uses pandas 2.2.3 and NumPy 2.3.5.
 
 ```sh
-uv venv --python 3.12 .doppelbug/envs/legacy
-uv pip install --python .doppelbug/envs/legacy/bin/python --only-binary :all: pandas==2.2.3 numpy==2.3.5
+uv sync --locked
+uv run doppelbug env sync
 ```
 
-Run the examples offline.
+Run the examples offline. Use `make check` for the local verification task.
 
 ```sh
+uv run --offline --no-sync doppelbug env list
 .doppelbug/envs/legacy/bin/python -I legacy/doppelbug.py
 .doppelbug/envs/legacy/bin/python -I legacy/doppelbug.py --replay 62
 ```
