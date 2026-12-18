@@ -7,6 +7,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from typing import Any
 
 from bench.baselines import layout_mask, symptom_index, type_mask
 from bench.privateworld import embed
@@ -20,7 +21,7 @@ from doppelbug.export import Failure, Rejected, canonical, digest
 from doppelbug.worker import supervise
 
 
-def write_case(directory, spec, source):
+def write_case(directory: Path, spec: dict[str, Any], source: bytes) -> Path:
     path = directory / "case.toml"
     path.write_text(
         f'''profile = "{spec["affected"]}"
@@ -40,7 +41,9 @@ input = "source.csv"
     return path
 
 
-def attempt(directory, label, registry):
+def attempt(
+    directory: Path, label: str, registry: tuple[bytes, ...]
+) -> tuple[dict[str, Any], bytes | None]:
     command = [
         str(Path(sys.executable).with_name("doppelbug")),
         "reproduce",

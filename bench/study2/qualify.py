@@ -4,6 +4,7 @@ import json
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
 from itertools import combinations
+from typing import Any
 
 from bench.privateworld import embed
 from bench.verify import ABSENT, CONTROL, TRANSITION, record, score
@@ -20,7 +21,7 @@ OP = Operation(
 )
 
 
-def specification(name: str) -> dict:
+def specification(name: str) -> dict[str, Any]:
     if name not in FAMILIES:
         raise Rejected(Failure.CONFIG)
     spec, _ = record(name)
@@ -72,7 +73,7 @@ def select(edges: Iterable[Edge]) -> tuple[Edge, ...]:
     return ()
 
 
-def qualify() -> dict:
+def qualify() -> dict[str, Any]:
     families = []
     checks = {}
     for name, rival in (FAMILIES, FAMILIES[::-1]):

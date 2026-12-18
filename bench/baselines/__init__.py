@@ -4,6 +4,9 @@ import csv
 import io
 import random
 import re
+from collections.abc import Sequence
+
+from doppelbug.export import Observation
 
 
 def layout_mask(source: bytes, seed: int = 40193) -> bytes:
@@ -39,5 +42,5 @@ def type_mask(source: bytes, sep: str, seed: int = 40193) -> bytes:
     return output.getvalue().encode()
 
 
-def symptom_index(symptoms, wanted):
+def symptom_index(symptoms: Sequence[Observation], wanted: Observation) -> int | None:
     return next((i for i, value in enumerate(symptoms) if value == wanted), None)

@@ -4,6 +4,7 @@ import json
 import tempfile
 import tomllib
 from pathlib import Path
+from typing import Any
 
 from bench.privateworld import embed
 from doppelbug.envs import ROOT, interpreter, lockfile, profile
@@ -18,7 +19,7 @@ CONTROL = {
 }
 
 
-def record(name):
+def record(name: str) -> tuple[dict[str, Any], bytes]:
     if name not in CONTROL:
         raise Rejected(Failure.CONFIG)
     spec = tomllib.loads((BASE / "defects" / f"{name}.toml").read_text())
@@ -45,7 +46,7 @@ def record(name):
     return spec, public
 
 
-def score(spec, inputs):
+def score(spec: dict[str, Any], inputs: list[bytes]) -> list[tuple[Verdict, Verdict]]:
     observations = []
     with tempfile.TemporaryDirectory() as scratch:
         directory = Path(scratch)
