@@ -177,6 +177,10 @@ def manifest(revision: str) -> Record:
 
 
 def checked() -> Record:
-    plan = json.loads(LOCK.read_bytes())
+    plan: Record = json.loads(LOCK.read_bytes())
     require(plan == manifest(plan["revision"]))
+    require(
+        LOCK.read_bytes()
+        == (json.dumps(plan, sort_keys=True, indent=2) + "\n").encode()
+    )
     return plan
