@@ -1,0 +1,1087 @@
+[
+  "30efba5a6ef27a56b5849fcb7b525f810be804811a9fec8b62c647a9c76b0f89",
+  {
+    "elapsed_seconds": 291.4,
+    "plan": "9d4c764244973cb51ccca1fca4a8c113909d3742a1e521f62f18499341005f58",
+    "preparation": {
+      "counts": [
+        64,
+        0,
+        0,
+        64,
+        0,
+        64,
+        0,
+        0
+      ],
+      "eligible": 20,
+      "ms": 3035,
+      "selected": 1
+    },
+    "rows": [
+      {
+        "core_peak_bytes": 210173952,
+        "count": 1,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.82475b3c8046934190e04627d63b382d310db6f9e2661500a172faf2db0a9451.03",
+        "index": 3,
+        "level": 2,
+        "method": "adaptive",
+        "ms": 18436,
+        "original": {
+          "endpoints": {
+            "grouping": [
+              "failure",
+              "correct"
+            ],
+            "nul": [
+              "not_applicable",
+              "not_applicable"
+            ]
+          },
+          "matches": true,
+          "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe"
+        },
+        "probes": 9,
+        "reason": "accepted",
+        "replay": "passed",
+        "report_sha256": "0ffd55440bc092658eaf026203da182b14f366e4ec6f9c52fe39d2778ad668fb",
+        "sha256": "6f894520263306bfd7865eabe95a4f9e22dc234708d8ac48cc717b064f5e805d",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209895424,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "selected",
+        "ms": 7570,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "1": {
+            "differences": 0,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209928192,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed1",
+        "ms": 7590,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "1": {
+            "differences": 0,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 211533824,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed2",
+        "ms": 7663,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "2": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209960960,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed3",
+        "ms": 7655,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "3": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209911808,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed4",
+        "ms": 7744,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "4": {
+            "differences": 0,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 210190336,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed5",
+        "ms": 7649,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "5": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209846272,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed6",
+        "ms": 7644,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "6": {
+            "differences": 0,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209993728,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed7",
+        "ms": 7659,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "7": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209944576,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed8",
+        "ms": 7650,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "8": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209879040,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "symptom",
+        "ms": 965,
+        "observations": {},
+        "probes": 0,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 53018624,
+        "endpoints": {
+          "grouping": [
+            "not_applicable",
+            "not_applicable"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "level": null,
+        "method": "type",
+        "ms": 282,
+        "probes": 0,
+        "reason": "submitted",
+        "replay": "none",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 327712768,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "level": null,
+        "method": "layout",
+        "ms": 680,
+        "probes": 0,
+        "reason": "submitted",
+        "replay": "none",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209960960,
+        "count": 1,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.82475b3c8046934190e04627d63b382d310db6f9e2661500a172faf2db0a9451.03",
+        "index": 3,
+        "level": 2,
+        "method": "exhaustive",
+        "ms": 18687,
+        "original": {
+          "endpoints": {
+            "grouping": [
+              "failure",
+              "correct"
+            ],
+            "nul": [
+              "not_applicable",
+              "not_applicable"
+            ]
+          },
+          "matches": true,
+          "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe"
+        },
+        "probes": 9,
+        "reason": "accepted",
+        "replay": "passed",
+        "report_sha256": "f0730968b82665bf1bd7d67cd95864adb0d43d830312b81dffa081b4ecc8a086",
+        "sha256": "6f894520263306bfd7865eabe95a4f9e22dc234708d8ac48cc717b064f5e805d",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209960960,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "discovery",
+        "ms": 9259,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "1": {
+            "differences": 0,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "2": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "3": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "4": {
+            "differences": 0,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "5": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "6": {
+            "differences": 0,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "7": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "8": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 9,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 0,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209846272,
+        "count": 8,
+        "endpoints": {
+          "grouping": [
+            "not_applicable",
+            "not_applicable"
+          ],
+          "nul": [
+            "failure",
+            "correct"
+          ]
+        },
+        "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.82475b3c8046934190e04627d63b382d310db6f9e2661500a172faf2db0a9451.04",
+        "index": 4,
+        "level": 2,
+        "method": "adaptive",
+        "ms": 23311,
+        "original": {
+          "endpoints": {
+            "grouping": [
+              "not_applicable",
+              "not_applicable"
+            ],
+            "nul": [
+              "failure",
+              "correct"
+            ]
+          },
+          "matches": true,
+          "sha256": "11fc151ed31e7766f237bb414766a10dd2320b0b586294f56aaa3c7576edca6a"
+        },
+        "probes": 9,
+        "reason": "accepted",
+        "replay": "passed",
+        "report_sha256": "88884677d35ff33cd89f98bb38e3f8d1742659a2bdad988148bc8733c9c9db32",
+        "sha256": "4cfa1f266e696aabb34cc05f54475407181c9fbc80700d54214e76d1d71fe598",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209960960,
+        "endpoints": {
+          "grouping": [
+            "not_applicable",
+            "not_applicable"
+          ],
+          "nul": [
+            "failure",
+            "correct"
+          ]
+        },
+        "index": 4,
+        "level": null,
+        "method": "selected",
+        "ms": 7741,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "1": {
+            "differences": 16,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "11fc151ed31e7766f237bb414766a10dd2320b0b586294f56aaa3c7576edca6a",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209879040,
+        "endpoints": {
+          "grouping": [
+            "not_applicable",
+            "not_applicable"
+          ],
+          "nul": [
+            "failure",
+            "correct"
+          ]
+        },
+        "index": 4,
+        "level": null,
+        "method": "fixed1",
+        "ms": 7737,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "1": {
+            "differences": 16,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "11fc151ed31e7766f237bb414766a10dd2320b0b586294f56aaa3c7576edca6a",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 210092032,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed2",
+        "ms": 7734,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "2": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 210010112,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed3",
+        "ms": 7736,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "3": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 213254144,
+        "endpoints": {
+          "grouping": [
+            "not_applicable",
+            "not_applicable"
+          ],
+          "nul": [
+            "failure",
+            "correct"
+          ]
+        },
+        "index": 4,
+        "level": null,
+        "method": "fixed4",
+        "ms": 7726,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "4": {
+            "differences": 16,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "11fc151ed31e7766f237bb414766a10dd2320b0b586294f56aaa3c7576edca6a",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209977344,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed5",
+        "ms": 7760,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "5": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209813504,
+        "endpoints": {
+          "grouping": [
+            "not_applicable",
+            "not_applicable"
+          ],
+          "nul": [
+            "failure",
+            "correct"
+          ]
+        },
+        "index": 4,
+        "level": null,
+        "method": "fixed6",
+        "ms": 7750,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "6": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "11fc151ed31e7766f237bb414766a10dd2320b0b586294f56aaa3c7576edca6a",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 210190336,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed7",
+        "ms": 7793,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "7": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209944576,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "fixed8",
+        "ms": 7675,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "8": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 2,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 209960960,
+        "endpoints": {
+          "grouping": [
+            "failure",
+            "correct"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "index": 3,
+        "level": null,
+        "method": "symptom",
+        "ms": 981,
+        "observations": {},
+        "probes": 0,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "cd0e6ecf18c27d4290a4668d4aa2e7dc845ac109b134b8c7c20b8b59823c4ffe",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 53362688,
+        "endpoints": {
+          "grouping": [
+            "not_applicable",
+            "not_applicable"
+          ],
+          "nul": [
+            "not_applicable",
+            "not_applicable"
+          ]
+        },
+        "level": null,
+        "method": "type",
+        "ms": 298,
+        "probes": 0,
+        "reason": "submitted",
+        "replay": "none",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 327401472,
+        "endpoints": {
+          "grouping": [
+            "not_applicable",
+            "not_applicable"
+          ],
+          "nul": [
+            "failure",
+            "correct"
+          ]
+        },
+        "level": null,
+        "method": "layout",
+        "ms": 668,
+        "probes": 0,
+        "reason": "submitted",
+        "replay": "none",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 210059264,
+        "count": 8,
+        "endpoints": {
+          "grouping": [
+            "not_applicable",
+            "not_applicable"
+          ],
+          "nul": [
+            "failure",
+            "correct"
+          ]
+        },
+        "id": "db1.t8-b6667dd85ffa28a6e54066f0b7eed0e2de18af50ce093437489ade6e259a1154.82475b3c8046934190e04627d63b382d310db6f9e2661500a172faf2db0a9451.04",
+        "index": 4,
+        "level": 2,
+        "method": "exhaustive",
+        "ms": 23655,
+        "original": {
+          "endpoints": {
+            "grouping": [
+              "not_applicable",
+              "not_applicable"
+            ],
+            "nul": [
+              "failure",
+              "correct"
+            ]
+          },
+          "matches": true,
+          "sha256": "11fc151ed31e7766f237bb414766a10dd2320b0b586294f56aaa3c7576edca6a"
+        },
+        "probes": 9,
+        "reason": "accepted",
+        "replay": "passed",
+        "report_sha256": "c16b6730ed42c3f119bd4c95cd6589598baa04e3a26a4cf999bf2670f416a297",
+        "sha256": "4cfa1f266e696aabb34cc05f54475407181c9fbc80700d54214e76d1d71fe598",
+        "slot": 1,
+        "submitted": true
+      },
+      {
+        "core_peak_bytes": 210173952,
+        "endpoints": {
+          "grouping": [
+            "not_applicable",
+            "not_applicable"
+          ],
+          "nul": [
+            "failure",
+            "correct"
+          ]
+        },
+        "index": 4,
+        "level": null,
+        "method": "discovery",
+        "ms": 9340,
+        "observations": {
+          "0": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "1": {
+            "differences": 16,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "2": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "3": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "4": {
+            "differences": 16,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "5": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "6": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "7": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          },
+          "8": {
+            "differences": 20,
+            "outcome": "ok",
+            "signal": 0
+          }
+        },
+        "probes": 9,
+        "reason": "submitted",
+        "replay": "none",
+        "sha256": "11fc151ed31e7766f237bb414766a10dd2320b0b586294f56aaa3c7576edca6a",
+        "slot": 1,
+        "submitted": true
+      }
+    ],
+    "scoring_ms": 43003
+  }
+]
