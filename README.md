@@ -56,6 +56,11 @@ and the full method both solved the only eligible pair. Both families
 were already known. [Rebuild the tables](bench/README.md#study-2-development-comparison)
 without running readers.
 
+In [Study 3](docs/absent-catalog-results.md), full Doppelbug refused both
+withdrawals from a reduced catalog. A letter edit distinguished three
+false leads that matched every discovery probe. The same two known
+families supplied all cases. [Rebuild the comparison](bench/README.md#study-3-catalog-withdrawals).
+
 ## Original experiment
 
 ```sh

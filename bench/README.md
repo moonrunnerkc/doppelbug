@@ -193,3 +193,60 @@ existing endpoint worker on each submission and both predicates.
 Original product IDs get a separate check. All submitted payloads
 remain fixed throughout scoring. The development harness assumes a
 trusted local evaluator. File checksums detect accidental changes.
+
+## Study 3 catalog withdrawals
+
+Read the [protocol](../docs/absent-catalog-protocol.md) and
+[results](../docs/absent-catalog-results.md). To check the public record,
+use the checkout root with the core environment from `uv sync --locked`.
+These commands need no reader environments or local run state.
+
+```sh
+uv run --offline --no-sync python -m bench.study3.report
+uv run --offline --no-sync python -m bench.study3.tally
+shasum -a 256 bench/study3/{audit,manifest,evidence}.json
+```
+
+The [audit](study3/audit.json) records field verdicts in affected, corrected
+order for each relation. The [plan checker](study3/plan.py) regenerates
+all original bytes, verifies the partition, hashes and witnesses and
+reconstructs the exact [schedule](study3/manifest.json). The
+[reader](study3/report.py) checks the closure, public gains, candidate
+sets, submitted digests and outcomes in [evidence](study3/evidence.json).
+Gates report counts of all surviving entries and confirmed rivals, in that
+order. The reserved field counts matches on the entire validation panel.
+A null count means no observed comparison. The
+[second tally](study3/tally.py) works from endpoint arrays and recorded
+disagreements. Paired rows follow grouping then NUL, columns full then
+selected. SHA-256 checks assume a trusted local evaluator.
+
+For an independent replication only, use a fresh clone at the
+[lock revision](https://github.com/moonrunnerkc/doppelbug/commit/b4c7ea3144556de8b2aead29869aac8e3179f07f)
+on the same Mac profile. From the root prepare the core and worker
+environments online as in [setup](../README.md#try-it-on-apple-silicon).
+Then run offline.
+
+```sh
+sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync doppelbug catalog build --tier 8
+sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.study3.lock
+sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.study3.run
+uv run --offline --no-sync python -m bench.study3.report --local
+```
+
+The lock check is read-only. The run accepts no source, split or view.
+Its private directory is `.doppelbug/study3/`. Keep the whole directory
+local. Use `--resume` only before scoring and with an intact preparation.
+It preserves finished decisions, counts uncertain starts as interrupted
+and launches only unstarted rows. A damaged preparation or interrupted
+scoring needs investigation. Never delete a claim to retry a result.
+
+The [matcher process](study3/matcher.py) installs an active index and
+original ID mapping for a single call to production reproduction.
+Only public vectors for the current view are staged. The evaluator retains
+the source assignments. The [scorer](study3/score.py) first verifies
+closure and every submission. It batches both endpoint checks on each
+delivered example and each original product entry. The [endpoint worker](study3/endpoint.py)
+uses the existing field predicate with separate outcomes for mixed and
+unreadable records. The [qualification command](study3/audit.py) and
+lock creation are for the original registration only. Neither is
+required to read or replicate the locked experiment.

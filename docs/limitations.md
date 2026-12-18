@@ -58,3 +58,15 @@ linked PRs against the search cap, title filtering and the supported
 operation vocabulary narrowed enrollment. The masks are local comparators.
 The independent scorer tests specific field relations on two endpoints.
 Those relations do not establish a common implementation cause.
+
+## Catalog withdrawal
+
+[Study 3](absent-catalog-results.md) uses the same two known pandas
+families as Study 2. A certified withdrawal excludes one behavioral
+transition among the original entries of a reduced catalog. It does
+not describe a gap in the unmodified tier or rule out a new trigger
+created during reduction. Excluding unreadable and malformed entries
+can affect probe selection and candidate difficulty. The three extra
+embedding seeds vary context within each family. They cannot supply
+independent defects. Probe choices and the two endpoints reflect prior
+knowledge. Concurrent timings describe this workload on one Mac.
