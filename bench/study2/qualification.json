@@ -1,0 +1,136 @@
+{
+  "edges": [
+    [
+      "grouping",
+      "nul",
+      "466435e4f67f6e007a2646ca0f5f30d778099ef8e1d1f448d7746c4ad7499006"
+    ]
+  ],
+  "families": {
+    "grouping": {
+      "checks": {
+        "embedded": [
+          "failure",
+          "correct"
+        ],
+        "fresh": [
+          "failure",
+          "correct"
+        ],
+        "ordinary": [
+          "not_applicable",
+          "not_applicable"
+        ],
+        "public": [
+          "failure",
+          "correct"
+        ],
+        "unrelated": [
+          "not_applicable",
+          "not_applicable"
+        ]
+      },
+      "environment": "466435e4f67f6e007a2646ca0f5f30d778099ef8e1d1f448d7746c4ad7499006",
+      "exclusion": [
+        "not_applicable",
+        "not_applicable"
+      ],
+      "fix": "https://github.com/pandas-dev/pandas/pull/64631",
+      "fixed": "pandas303",
+      "key": "grouping",
+      "observed": {
+        "differences": 20,
+        "outcome": "ok",
+        "signal": 0
+      },
+      "operation": {
+        "engine": "c",
+        "profile": "pandas302",
+        "reference": "python",
+        "settings": [
+          [
+            "sep",
+            ";"
+          ],
+          [
+            "thousands",
+            ","
+          ]
+        ],
+        "symptom": {
+          "differences": 20,
+          "outcome": "ok",
+          "signal": 0
+        }
+      },
+      "rival": "nul",
+      "verified": true
+    },
+    "nul": {
+      "checks": {
+        "embedded": [
+          "failure",
+          "correct"
+        ],
+        "fresh": [
+          "failure",
+          "correct"
+        ],
+        "ordinary": [
+          "not_applicable",
+          "not_applicable"
+        ],
+        "public": [
+          "failure",
+          "correct"
+        ],
+        "unrelated": [
+          "not_applicable",
+          "not_applicable"
+        ]
+      },
+      "environment": "466435e4f67f6e007a2646ca0f5f30d778099ef8e1d1f448d7746c4ad7499006",
+      "exclusion": [
+        "not_applicable",
+        "not_applicable"
+      ],
+      "fix": "https://github.com/pandas-dev/pandas/pull/66594",
+      "fixed": "pandas312",
+      "key": "nul",
+      "observed": {
+        "differences": 20,
+        "outcome": "ok",
+        "signal": 0
+      },
+      "operation": {
+        "engine": "c",
+        "profile": "pandas302",
+        "reference": "python",
+        "settings": [
+          [
+            "sep",
+            ";"
+          ],
+          [
+            "thousands",
+            ","
+          ]
+        ],
+        "symptom": {
+          "differences": 20,
+          "outcome": "ok",
+          "signal": 0
+        }
+      },
+      "rival": "grouping",
+      "verified": true
+    }
+  },
+  "selected": [
+    [
+      "grouping",
+      "nul",
+      "466435e4f67f6e007a2646ca0f5f30d778099ef8e1d1f448d7746c4ad7499006"
+    ]
+  ]
+}
