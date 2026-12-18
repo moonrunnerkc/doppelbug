@@ -120,3 +120,76 @@ The reader trusts the local evaluator to qualify cases and attest the
 host and independent verdicts. Digests detect changed files under that
 assumption. They cannot authenticate a fabricated study. No real method
 lock or cohort exists in this checkout.
+
+## Study 2 development comparison
+
+Read the [protocol](../docs/same-symptom-protocol.md),
+[exclusion register](study2/collection.md), [eligibility evidence](study2/qualification.json)
+and [results](../docs/same-symptom-results.md). This run uses the prior
+pandas pair only. It does not consume a pilot slot.
+
+From the repository root after `uv sync --locked`, rebuild the tables
+from the [manifest](study2/manifest.json) and [saved observations](study2/evidence.json).
+No worker environments, source files from users or local run directory
+are needed. The command checks the canonical evidence digest, manifest
+binding, member assignments and ordered method counts. It prints JSON
+and never invokes a parser.
+
+```sh
+uv run --offline --no-sync python -m bench.study2.report
+shasum -a 256 bench/study2/{manifest,evidence}.json
+```
+
+For a new independent local replication use a fresh checkout at the
+[development lock](https://github.com/moonrunnerkc/doppelbug/commit/a35352b9dd957f94350702b2bc1a89b5d5bcc422).
+Use the same Apple Silicon system, Python build and dependency locks
+listed in the manifest. Set up online from the root.
+
+```sh
+uv sync --locked
+uv run doppelbug env sync
+```
+
+Then run offline. The first two commands verify the catalog and source
+eligibility. Compare the second output to qualification.json. The last
+command executes the locked comparison once. The runner also places its
+child process tree in the macOS network sandbox.
+
+```sh
+sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync doppelbug catalog build --tier 8
+sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.study2.qualify
+sandbox-exec -p '(version 1)(allow default)(deny network*)' uv run --offline --no-sync python -m bench.study2.run
+```
+
+The runner accepts no case, path or split. Its fixed ignored directory
+is separate from pilot storage. An exclusive start prevents duplicate
+runs. Before scoring begins, `--resume` checks the existing plan, keeps
+finished decisions, marks started but unfinished attempts interrupted
+and runs only unstarted methods. A broken preparation or interrupted
+scoring requires investigation. Do not remove the claim to start over.
+Masked files are removed after successful scoring. Secure the local
+directory if interrupted. Never publish the directory.
+
+To analyze your replication locally after completion, use the same
+reader with its local evidence argument in Python.
+
+```sh
+uv run --offline --no-sync python - <<'PY'
+import json
+from bench.study2.records import LOCK, RUN, read_checked
+from bench.study2.report import tables
+print(json.dumps(tables(json.loads(LOCK.read_bytes()), read_checked(RUN / "evidence")), indent=2))
+PY
+```
+
+The [lock builder](study2/lock.py) bound the tested parent revision
+before the manifest commit. Do not regenerate the lock for replication.
+The [runner](study2/run.py) measures each source separately. Production
+uses the CLI, including final script generation. The [baseline process](study2/retrieve.py)
+gets only the current case, method and public probe choice. It never
+imports the scoring predicates. The [scorer](study2/score.py) first
+checks the closed cohort and exact payload digests, then calls the
+existing endpoint worker on each submission and both predicates.
+Original product IDs get a separate check. All submitted payloads
+remain fixed throughout scoring. The development harness assumes a
+trusted local evaluator. File checksums detect accidental changes.

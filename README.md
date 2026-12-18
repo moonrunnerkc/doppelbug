@@ -51,6 +51,11 @@ See the [experiment design](docs/experiment_space.md), [development results](doc
 [benchmark](bench/README.md) and [pilot protocol](docs/pilot.md).
 See the [measured results](docs/results.md) for the development shortfall and stress failure.
 
+In [Study 2](docs/same-symptom-results.md), one catalog-selected probe
+and the full method both solved the only eligible pair. Both families
+were already known. [Rebuild the tables](bench/README.md#study-2-development-comparison)
+without running readers.
+
 ## Original experiment
 
 ```sh

@@ -46,3 +46,15 @@ files behind. Other platforms have no verified isolation or timing.
 No complete method lock, independently qualified sealed inventory,
 one-run claim or frozen score exists. Development measurements must stay
 separate from any later confirmatory evaluation.
+
+## Same-symptom development study
+
+[Study 2](same-symptom-results.md) adds a common-profile test of the
+two earlier families. The selected probe was fixed by catalog counts,
+but the pair and three distinguishing probes were known beforehand.
+Both cases exercise pandas numeric prefix loss. The comparison cannot
+establish performance on independent pairs or other readers. Counting
+linked PRs against the search cap, title filtering and the supported
+operation vocabulary narrowed enrollment. The masks are local comparators.
+The independent scorer tests specific field relations on two endpoints.
+Those relations do not establish a common implementation cause.
