@@ -152,3 +152,12 @@ advance to independent replication design only for strictly more solved
 pairs, no additional aggregate wrong submissions and an exclusive win
 on an entirely new pair. Else simplify or revise. Report contrary
 comparators. Date and explain deviations in the results.
+
+## Query correction before screening, 2026-12-17
+
+All four initial searches returned zero. Four pandas count-only checks
+with both filters, only linked:pr, only the two negative terms and neither
+gave 0, 45, 0 and 92. Remove the final two negative terms and exclude
+security topics locally before review. Keep the rest of the query,
+order and limits unchanged. No new hit was viewed before this amendment.
+Count the eight REST queries and two prior issue page checks in usage.
